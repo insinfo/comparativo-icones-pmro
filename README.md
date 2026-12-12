@@ -13,6 +13,12 @@ Compare 12 famílias em 72 serviços do Portal 2026. Nove famílias usam SVGs lo
 
 As classificações refletem a semelhança visual avaliada para o portal. As contagens, os filtros, a busca e os downloads acompanham a alternativa selecionada em cada família.
 
+## Totais das famílias
+
+Os seletores mostram o acervo gratuito e o tamanho do plano pago. Eles podem se sobrepor. O sinal + indica um mínimo e zero indica ausência de uma coleção paga separada. As três famílias do Flaticon exibem o tamanho do catálogo e os formatos oferecidos por plano. As fontes e os critérios estão em [Totais gratuitos e pagos](https://insinfo.github.io/comparativo-icones-pmro/#totais).
+
+Para atualizar os dados, revise `inventories` em `app.js` e `collections` em `flaticon.js`. As contagens de semelhança continuam restritas aos 72 serviços.
+
 ## Arquivos
 
 Nas nove famílias vetoriais, cada serviço tem 19 SVGs em [icones](icones), incluindo uma referência e 18 sugestões. Cada família possui uma pasta para A e outra com sufixo -b para B. A referência é um dos 61 vetores municipais ou um dos 11 redesenhos feitos a partir de PNGs. O filtro **Redesenhos em SVG** identifica essas aproximações. Todos os ícones usam coordenadas vetoriais e escala proporcional.

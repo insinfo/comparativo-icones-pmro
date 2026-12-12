@@ -19,7 +19,37 @@ async function verify() {
   const downloaded = new Set();
   const tab = (area, k, letter) =>
     document.querySelector('#' + area + ' [data-key="' + k + '"][data-variant="' + letter + '"]');
+  const checkPlans = () => {
+    for (const key of [...keys, ...externalKeys]) {
+      const items = all('[data-plans="' + key + '"]');
+      check(
+        items.length === 2 && items[0].textContent === items[1].textContent,
+        'totais sincronizados ' + key,
+      );
+      for (const item of items) {
+        if (collections[key]) {
+          check(item.textContent.includes(collections[key].total), 'catálogo ' + key);
+          check(
+            item.closest('button').textContent.includes('Grátis em PNG · Pago em SVG'),
+            'formatos ' + key,
+          );
+        } else {
+          const { free, paid } = inventories[key];
+          check(
+            item.children[0].textContent === 'Grátis' + free &&
+              item.children[1].textContent === 'Pago' + paid,
+            'planos ' + key,
+          );
+        }
+        check(
+          item.offsetWidth > 0 && item.scrollWidth <= item.clientWidth + 1,
+          'largura dos totais ' + key,
+        );
+      }
+    }
+  };
   const checkState = async (letter) => {
+    checkPlans();
     check(all('article .icons img').length === 720, '72 linhas de 10 vetores');
     await decode('article .icons img');
     for (const img of all('article .icons img')) opened.add(img.src);
@@ -227,6 +257,7 @@ async function verify() {
         r.key + ' ' + k,
       );
     }
+  checkPlans();
   const file = slot(filtered[0], 'ds', 'A');
   const mock = await new Promise((done) => document.createElement('canvas').toBlob(done, 'image/png'));
   await useLocalPNG(file, mock);

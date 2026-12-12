@@ -38,6 +38,90 @@ function option(r, k, variant = choices[k]) {
   };
 }
 
+// Totais da família inteira. O plano pago pode incluir o acervo gratuito.
+const inventories = {
+  lu: {
+    free: '2.181',
+    paid: '0',
+    note: 'Lucide 1.90.0, sem repetir nomes alternativos do mesmo ícone.',
+    source: 'https://lucide.dev/icons/',
+  },
+  im: {
+    free: '100',
+    paid: '2.080',
+    note: 'A amostra gratuita requer cadastro. A fonte do portal tem 2.086 glifos locais, separados da oferta comercial.',
+    source: 'https://iconsmind.com/pricing/',
+    sample: 'https://iconsmind.com/free-icons-pack/',
+  },
+  bl: {
+    free: '184.763',
+    paid: '0',
+    note: 'Oito estilos gratuitos. O catálogo Regular tem 23.833 ícones.',
+    source: 'https://blendicons.com/free-icons/style',
+  },
+  ti: {
+    free: '6.934',
+    paid: '0',
+    note: 'Tabler 3.57.0 inclui 5.561 ícones de contorno e 1.373 preenchidos.',
+    source: 'https://tabler.io/icons',
+  },
+  fa: {
+    free: '2.163',
+    paid: '65.928',
+    note: 'Font Awesome 7.3.1. Totais Free e Pro publicados pelo fabricante, incluindo os diferentes estilos.',
+    source: 'https://fontawesome.com/versions',
+  },
+  sl: {
+    free: '30.547+',
+    paid: '350.000+',
+    note: 'O repositório gratuito contém 30.547 SVGs, incluindo 1.000 em Core Line. O plano Pro abrange 64 conjuntos de ícones.',
+    source: 'https://www.streamlinehq.com/pricing',
+    sample: meta.sl[5],
+  },
+  ph: {
+    free: '9.072',
+    paid: '0',
+    note: 'Phosphor 2.1.1 tem 1.512 desenhos em seis estilos, incluindo Regular.',
+    source: 'https://www.npmjs.com/package/@phosphor-icons/core/v/2.1.1',
+  },
+  ms: {
+    free: '3.949',
+    paid: '0',
+    note: 'Símbolos do Google Fonts disponíveis em Outlined, Rounded e Sharp. Cada nome conta uma vez, sem multiplicar pelos pesos ou preenchimentos.',
+    source: 'https://fonts.google.com/icons',
+  },
+  ui: {
+    free: '1.200+',
+    paid: '7.000+',
+    note: 'O plano gratuito oferece Line. O catálogo All Access inclui também outros estilos, ícones 3D e animações.',
+    source: 'https://iconscout.com/unicons',
+  },
+};
+
+function planText(k) {
+  const { free, paid } = inventories[k];
+  return free + ' ícones grátis · ' + (paid === '0' ? 'Sem coleção paga' : paid + ' no plano pago');
+}
+
+function planCounts(k) {
+  const { free, paid, note } = inventories[k];
+  return `<span class="plan-counts" data-plans="${k}" title="${note}">
+    <span><span>Grátis</span><b>${free}</b></span>
+    <span><span>Pago</span><b>${paid}</b></span>
+  </span>`;
+}
+
+function inventoryNotes() {
+  el('inventorySources').innerHTML = keys
+    .map((k) => {
+      const { source, sample, note } = inventories[k];
+      return `<li><a href="${source}">${meta[k][0]}</a> · ${note}
+      ${sample ? `<a href="${sample}">Ver pacote gratuito</a>` : ''}
+    </li>`;
+    })
+    .join('');
+}
+
 function switcher(k) {
   const name = collections[k]?.name || meta[k][0];
   return `<div class="variants" role="group" aria-label="Alternativas de ${name}">
@@ -51,6 +135,7 @@ function switcher(k) {
 }
 
 function init() {
+  inventoryNotes();
   el('modes').innerHTML =
     '<div class="family-tab"><button class="label" data-mode="old">Referências<small>Portal 2026</small></button></div>';
   for (const k of keys) {
@@ -61,7 +146,7 @@ function init() {
       'beforeend',
       `
       <div class="family-tab">
-        <button data-mode="${k}" class="label">${name}${k === 'im' ? '<small>Portal atual</small>' : ''}</button>
+        <button data-mode="${k}" class="label"><span class="plan-heading">${name}</span>${planCounts(k)}${k === 'im' ? '<small>Portal atual</small>' : ''}</button>
         ${switcher(k)}
       </div>`,
     );
@@ -70,7 +155,7 @@ function init() {
       `
       <div class="summary" data-id="${k}">
         <button class="highlight" data-highlight="${k}">
-          <strong>${name}</strong><small>${k === 'im' ? 'Portal atual' : style}</small>
+          <strong class="plan-heading">${name}</strong>${planCounts(k)}<small>${k === 'im' ? 'Portal atual' : style}</small>
           <span class="split"></span><span class="counts"></span>
         </button>
         ${switcher(k)}
@@ -100,7 +185,7 @@ function updateScore(k) {
     .querySelector('.highlight')
     .setAttribute(
       'aria-label',
-      `Destacar ${meta[k][0]} · alternativa ${choices[k]} · ${numbers.A} próximos, ${numbers.B} por conceito, ${numbers.C} para revisar`,
+      `Destacar ${meta[k][0]} · ${planText(k)} · alternativa ${choices[k]} · ${numbers.A} próximos, ${numbers.B} por conceito, ${numbers.C} para revisar`,
     );
 }
 

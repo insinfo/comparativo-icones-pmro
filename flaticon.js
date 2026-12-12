@@ -2,6 +2,7 @@
 
 const collections = {
   dr: {
+    total: '102.921',
     name: 'Detailed Rounded Lineal',
     author: 'Magnific (Freepik)',
     page: 'detailed-rounded/lineal?author_id=1&type=standard',
@@ -9,6 +10,7 @@ const collections = {
     title: 'Diário Oficial',
   },
   nh: {
+    total: '2.517',
     name: 'Nhor Phai Lineal',
     author: 'Nhor Phai',
     page: 'nhor_phai/lineal?author_id=248&type=standard',
@@ -16,6 +18,7 @@ const collections = {
     title: 'Execução orçamentária',
   },
   ds: {
+    total: '52.027',
     name: 'Detailed Straight Lineal',
     author: 'Magnific (Freepik)',
     page: 'detailed-straight/lineal?author_id=1&type=standard',
@@ -448,14 +451,15 @@ function handlePreviewError(event) {
 function setUpExternal() {
   document.addEventListener('error', handlePreviewError, true);
   for (const k of externalKeys) {
-    const { name, author, example, title } = collections[k];
+    const { name, author, example, title, total } = collections[k];
     el('zoomFamily').add(new Option(name + ' · PNG', k));
     el('family').add(new Option(name, k));
     for (const id of ['externalModes', 'externalScores']) {
       el(id).insertAdjacentHTML(
         'beforeend',
         `<div class="family-tab">
-        <button class="label" data-external="${k}" aria-pressed="false">${name}<small>Flaticon · PNG</small></button>
+        <button class="label" data-external="${k}" aria-pressed="false"><span class="collection-heading">${name} <span data-plans="${k}" title="Total da coleção, sem divisão por plano">${total} no catálogo</span></span>
+        <small>Flaticon · Grátis em PNG · Pago em SVG</small></button>
         ${switcher(k)}
       </div>`,
       );
@@ -463,7 +467,7 @@ function setUpExternal() {
     el('flaticonCredits').insertAdjacentHTML(
       'beforeend',
       `
-      <div><strong>${openLink(familyURL(k), name)}</strong><span>Ícones de ${author} no Flaticon</span>
+      <div><strong>${openLink(familyURL(k), name)}</strong><span>${total} ícones no catálogo</span><span>Ícones de ${author} no Flaticon</span>
       ${openLink(official(example), title)}</div>`,
     );
   }
