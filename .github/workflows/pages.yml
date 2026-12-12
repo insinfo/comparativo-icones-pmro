@@ -28,7 +28,7 @@ jobs:
           mkdir _site
           cp index.html estilo.css app.js catalogo.js mapeamento.csv _site/
           cp -R icones licencas _site/
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -47,4 +47,4 @@ jobs:
     steps:
       - name: Publicar o site validado
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
