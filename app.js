@@ -1,213 +1,195 @@
 'use strict';
 
 const el = (id) => document.getElementById(id);
-const imagePath = (r, k) =>
-  'icones/' + ({ old: 'referencias', alt: 'ti-b' }[k] || k) + '/' + r.key + '.svg';
+const keys = Object.keys(meta);
+const labels = { A: 'Próximo', B: 'Por conceito', C: 'Revisar' };
 const redrawn = (r) => r.ref.endsWith('.png');
 const reference = (r) => (redrawn(r) ? 'Redesenho' : 'Original');
 const words = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
-let filtered = data;
-let currentMode = 'old';
-const keys = Object.keys(meta),
-  labels = { A: 'Próximo', B: 'Por conceito', C: 'Revisar' };
 const norm = (s) =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[-_.]/g, ' ');
-const modes = { old: 'Referências', ...Object.fromEntries(keys.map((k) => [k, meta[k][0]])) };
-const tabler = document.createElement('div');
-tabler.className = 'tabler';
-tabler.setAttribute('role', 'group');
-tabler.setAttribute('aria-label', 'Alternativas do Tabler');
-let currentTabler = 'ti';
+
+// A escolha de cada família vale tanto para o acesso rápido quanto para a lista.
+const choices = Object.fromEntries(keys.map((k) => [k, 'A']));
+let currentMode = 'bl';
+let filtered = data;
+let index = 0;
+
+function imagePath(r, k, variant = choices[k]) {
+  const folder = k === 'old' ? 'referencias' : k + (variant === 'B' ? '-b' : '');
+  return 'icones/' + folder + '/' + r.key + '.svg';
+}
+
+function option(r, k, variant = choices[k]) {
+  const b = variant === 'B';
+  return {
+    name: (b ? r.namesB : r.names)[k],
+    grade: (b ? r.gradesB : r.grades)[k],
+    code: b ? r.codeB : r.code,
+    url: imagePath(r, k, variant),
+    filename: r.key + '-' + k + (b ? '-alt' : '') + '.svg',
+  };
+}
+
+function switcher(k) {
+  const name = meta[k][0];
+  return `<div class="variants" role="group" aria-label="Alternativas de ${name}">
+    ${['A', 'B']
+      .map(
+        (letter) => `<button data-key="${k}" data-variant="${letter}"
+      aria-label="${name} · Alternativa ${letter}" aria-pressed="${letter === choices[k]}">${letter}</button>`,
+      )
+      .join('')}
+  </div>`;
+}
+
+function init() {
+  el('modes').innerHTML =
+    '<div class="family-tab"><button class="label" data-mode="old">Referências<small>Portal 2026</small></button></div>';
+  for (const k of keys) {
+    const [name, style, author, license, site, url] = meta[k];
+    el('family').add(new Option(name, k));
+    el('zoomFamily').add(new Option(name, k));
+    el('modes').insertAdjacentHTML(
+      'beforeend',
+      `
+      <div class="family-tab">
+        <button data-mode="${k}" class="label">${name}${k === 'im' ? '<small>Portal atual</small>' : ''}</button>
+        ${switcher(k)}
+      </div>`,
+    );
+    el('scores').insertAdjacentHTML(
+      'beforeend',
+      `
+      <div class="summary" data-id="${k}">
+        <button class="highlight" data-highlight="${k}">
+          <strong>${name}</strong><small>${k === 'im' ? 'Portal atual' : style}</small>
+          <span class="split"></span><span class="counts"></span>
+        </button>
+        ${switcher(k)}
+      </div>`,
+    );
+    el('credits').insertAdjacentHTML(
+      'beforeend',
+      `
+      <section><a href="${site}">${name}</a> · ${style} · ${author} · <a href="${url}">${license}</a>
+      &nbsp; <a href="licencas/${k}.txt" download="LICENSE-${k}.txt">Baixar aviso</a></section>`,
+    );
+    updateScore(k);
+  }
+}
+
+function updateScore(k) {
+  const panel = document.querySelector('.summary[data-id="' + k + '"]');
+  const numbers = { A: 0, B: 0, C: 0 };
+  for (const row of data) numbers[option(row, k).grade]++;
+  panel.querySelector('.split').innerHTML = Object.values(numbers)
+    .map((n) => `<i style="width:${(100 * n) / data.length}%"></i>`)
+    .join('');
+  panel.querySelector('.counts').innerHTML = Object.keys(numbers)
+    .map((g) => `<span class="${g}" title="${labels[g]}">${numbers[g]}</span>`)
+    .join('');
+  panel
+    .querySelector('.highlight')
+    .setAttribute(
+      'aria-label',
+      `Destacar ${meta[k][0]} · alternativa ${choices[k]} · ${numbers.A} próximos, ${numbers.B} por conceito, ${numbers.C} para revisar`,
+    );
+}
+
 function preview(k) {
   currentMode = k;
-  const isTabler = k === 'ti' || k === 'alt';
-  if (isTabler) currentTabler = k;
-  tabler.classList.toggle('active', isTabler);
-  document
-    .querySelectorAll('#modes [data-mode]')
-    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === k)));
+  for (const b of document.querySelectorAll('#modes [data-mode]')) {
+    const active = b.dataset.mode === k;
+    b.setAttribute('aria-pressed', String(active));
+    b.parentElement.classList.toggle('active', active);
+  }
   el('preview').innerHTML = quick
     .map((id) => {
-      const r = data.find((i) => i.key === id);
-      return (
-        '<div class="tile"><img src="' + imagePath(r, k) + '" alt=""><span>' + r.title + '</span></div>'
-      );
+      const r = data.find((item) => item.key === id);
+      return `<div class="tile"><img src="${imagePath(r, k)}" alt=""><span>${r.title}</span></div>`;
     })
     .join('');
-  if (k === 'im') {
-    el('previewNote').textContent =
-      'Icons Mind é a principal família de ícones usada no site atual da Prefeitura de Rio das Ostras. Esta prévia mostra sugestões para o novo portal.';
-  } else if (isTabler) {
-    el('previewNote').textContent =
-      'Tabler Outline · Alternativa ' +
-      (k === 'ti' ? 'A' : 'B') +
-      '. Use A e B para alternar os nove atalhos. A comparação por serviço avalia a alternativa A.';
-  } else {
-    el('previewNote').textContent =
-      (k === 'old' ? 'Referências do novo portal' : meta[k][0] + ' · ' + meta[k][1]) +
-      '. Troque a família para comparar os mesmos nove atalhos.';
-  }
+  el('previewNote').textContent =
+    k === 'old'
+      ? 'Referências do novo portal, incluindo os redesenhos em SVG.'
+      : `${meta[k][0]} · Alternativa ${choices[k]} · ${
+          k === 'im' ? 'Família principal do site atual da Prefeitura de Rio das Ostras.' : meta[k][1]
+        }`;
 }
-for (const [k, name] of Object.entries(modes)) {
-  const b = document.createElement('button');
-  b.textContent = name;
-  if (k === 'ti') {
-    b.className = 'label';
-    b.onclick = () => preview(currentTabler);
-    tabler.append(b);
-    for (const [id, letter] of [
-      ['ti', 'A'],
-      ['alt', 'B'],
-    ]) {
-      const opt = document.createElement('button');
-      opt.textContent = letter;
-      opt.dataset.mode = id;
-      opt.title = 'Tabler · Alternativa ' + letter;
-      opt.setAttribute('aria-label', opt.title);
-      opt.onclick = () => preview(id);
-      tabler.append(opt);
+
+function changeVariant(event) {
+  const button = event.target.closest('button[data-variant]');
+  if (!button) return;
+  const { key, variant } = button.dataset;
+  const changed = choices[key] !== variant;
+  choices[key] = variant;
+  for (const node of document.querySelectorAll('[data-key="' + key + '"][data-variant]')) {
+    node.setAttribute('aria-pressed', String(node.dataset.variant === variant));
+  }
+  preview(key);
+  if (changed) {
+    updateScore(key);
+    // Só a busca e o filtro de semelhança podem alterar as linhas visíveis.
+    if (el('level').value || el('search').value.trim()) {
+      draw();
+    } else {
+      const column = keys.indexOf(key) + 1;
+      const highlighted = el('family').value;
+      document.querySelectorAll('#cards .icons').forEach((row, i) => {
+        row.children[column].outerHTML = entry(filtered[i], key, highlighted);
+      });
     }
-    el('modes').append(tabler);
-    continue;
   }
-  if (k === 'im') {
-    b.insertAdjacentHTML('beforeend', '<small>Portal atual</small>');
-    b.title = 'Família usada no site atual da Prefeitura de Rio das Ostras';
-  }
-  b.dataset.mode = k;
-  b.onclick = () => preview(k);
-  el('modes').append(b);
 }
-for (const k of keys) {
-  const [name, style, author, license, site, url] = meta[k],
-    numbers = Object.keys(labels).map((g) => data.filter((r) => r.grades[k] === g).length);
-  el('family').add(new Option(name, k));
-  el('scores').insertAdjacentHTML(
-    'beforeend',
-    '<div class="summary"><strong>' +
-      name +
-      '</strong><small>' +
-      style +
-      '</small><div class="split">' +
-      numbers.map((n) => '<i style="width:' + (n / 72) * 100 + '%"></i>').join('') +
-      '</div><div class="counts">' +
-      Object.keys(labels)
-        .map(
-          (g, i) =>
-            '<span class="' +
-            g +
-            '" title="' +
-            labels[g] +
-            '" aria-label="' +
-            labels[g] +
-            ' ' +
-            numbers[i] +
-            '">' +
-            numbers[i] +
-            '</span>',
-        )
-        .join('') +
-      '</div></div>',
-  );
-  const item = el('scores').lastElementChild;
-  if (k === 'im') item.querySelector('small').textContent = 'Portal atual da Prefeitura';
-  if (k === 'ti') item.querySelector('small').textContent = 'Outline · Alternativa A';
-  item.setAttribute('role', 'button');
-  item.tabIndex = 0;
-  item.title = 'Destacar ' + name;
-  item.setAttribute(
-    'aria-label',
-    'Destacar ' +
-      name +
-      ' · ' +
-      numbers[0] +
-      ' próximos, ' +
-      numbers[1] +
-      ' por conceito, ' +
-      numbers[2] +
-      ' para revisar',
-  );
-  item.dataset.id = k;
-  item.onclick = () => {
-    el('family').value = el('family').value === k ? '' : k;
-    draw();
-  };
-  item.onkeydown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      item.click();
-    }
-  };
-  const legalURL = 'licencas/' + k + '.txt';
-  el('credits').insertAdjacentHTML(
-    'beforeend',
-    '<section><a href="' +
-      site +
-      '">' +
-      name +
-      '</a> · ' +
-      style +
-      ' · ' +
-      author +
-      ' · <a href="' +
-      url +
-      '">' +
-      license +
-      '</a> &nbsp; <a href="' +
-      legalURL +
-      '" download="LICENSE-' +
-      k +
-      '.txt">Baixar aviso</a></section>',
-  );
-}
+
+el('modes').onclick = (event) => {
+  const tab = event.target.closest('[data-mode]');
+  if (tab) preview(tab.dataset.mode);
+  else changeVariant(event);
+};
+el('scores').onclick = (event) => {
+  const highlight = event.target.closest('[data-highlight]');
+  if (!highlight) return changeVariant(event);
+  const k = highlight.dataset.highlight;
+  el('family').value = el('family').value === k ? '' : k;
+  draw();
+};
 
 function entry(r, k, selected) {
-  const filename = r.key + '-' + k + '.svg';
-  const name = r.names[k];
-  const grade = r.grades[k];
+  const { name, grade, code, url, filename } = option(r, k);
   const selectedClass = selected === k ? 'pick' : '';
-  const url = imagePath(r, k);
-  const description = k === 'bl' ? words(name) : name;
   const content = `
-    <b>${k === 'ti' ? 'Tabler A' : meta[k][0]}</b>
+    <b>${meta[k][0]} <span class="badge">${choices[k]}</span></b>
     <img src="${url}" alt="">
-    <span class="name ${k === 'bl' ? 'long' : ''}">${description}
-      ${k === 'im' ? '<br>' + r.code : ''}</span>
+    <span class="name ${k === 'bl' ? 'long' : ''}">${k === 'bl' ? words(name) : name}
+      ${k === 'im' ? '<br>' + code : ''}</span>
     <span class="grade ${grade}">${labels[grade]}</span>`;
-  if (k === 'im') {
-    return `<div class="im ${selectedClass}" title="Prévia interna do Portal2018">${content}</div>`;
-  }
-  return `<a class="${selectedClass}" href="${url}" download="${filename}"
-    title="${name} · Baixar ${filename}">${content}</a>`;
+  if (k === 'im') return `<div class="im ${selectedClass}" title="Prévia do Portal2018">${content}</div>`;
+  return `<a class="${selectedClass}" href="${url}" download="${filename}" title="${name} · Baixar ${filename}">${content}</a>`;
 }
 
-function card(r, index, selected) {
+function card(r, i, selected) {
   return `<article>
     <div class="row">
-      <h3>${r.title}</h3>
-      <small>${r.key}.svg</small>
-      <button class="enlarge" data-index="${index}" aria-label="Ampliar comparação de ${r.title}">Ampliar</button>
+      <h3>${r.title}</h3><small>${r.key}.svg</small>
+      <button class="enlarge" data-index="${i}" aria-label="Ampliar comparação de ${r.title}">Ampliar</button>
     </div>
     <div class="icons">
       <div class="original" title="Referência de origem: ${r.ref}">
-        <b>${reference(r)}</b>
-        <img alt="" src="${imagePath(r, 'old')}">
+        <b>${reference(r)}</b><img alt="" src="${imagePath(r, 'old')}">
         <span>${redrawn(r) ? 'SVG a partir de PNG' : 'SVG'}</span>
       </div>
-      ${keys.map((id) => entry(r, id, selected)).join('')}
+      ${keys.map((k) => entry(r, k, selected)).join('')}
     </div>
-    <p>${r.review}</p>
     <details>
-      <summary>Tabler · Alternativa B · ${r.alt}</summary>
-      <div>
-        <img src="${imagePath(r, 'alt')}" alt="">
-        <a href="${imagePath(r, 'alt')}" download="${r.key}-ti-alt.svg">Baixar ${r.alt}</a>
-        <p>${r.note}</p>
-      </div>
+      <summary>Notas da comparação</summary>
+      <p><strong>Seleção A</strong> · ${r.review}</p>
+      <p><strong>Tabler A e B</strong> · ${r.note}</p>
     </details>
   </article>`;
 }
@@ -226,56 +208,64 @@ function draw() {
   for (const summary of document.querySelectorAll('#scores .summary')) {
     const active = summary.dataset.id === family;
     summary.classList.toggle('active', active);
-    summary.setAttribute('aria-pressed', String(active));
+    summary.querySelector('.highlight').setAttribute('aria-pressed', String(active));
   }
   filtered = data.filter((r) => {
     if (!matchesSource(r, source)) return false;
-    const grades = family ? [r.grades[family]] : Object.values(r.grades);
-    if (grade && !grades.includes(grade)) return false;
+    if (grade && !(family ? [family] : keys).some((k) => option(r, k).grade === grade)) return false;
+    if (!query[0]) return true;
     const terms = norm(
       [
         r.title,
         r.ref,
         r.key + '.svg',
-        r.filename,
-        r.alt,
-        r.code,
-        words(r.names.bl),
-        ...Object.values(r.names),
+        option(r, 'im').code,
+        words(option(r, 'bl').name),
+        ...keys.flatMap((k) => [option(r, k).name, option(r, k).filename]),
       ].join(' '),
     );
     return query.every((token) => terms.includes(token));
   });
   const hint = filtered.length
-    ? 'Use Ampliar para comparar os detalhes. Os nomes sublinhados baixam o SVG. Icons Mind é uma prévia interna. Consulte os <a href="#legal">créditos de uso</a>.'
+    ? 'Use Ampliar para ver os detalhes. Os nomes sublinhados baixam o SVG. Icons Mind é uma prévia. Consulte os <a href="#legal">créditos de uso</a>.'
     : 'Ajuste os filtros ou limpe a busca.';
   el('status').innerHTML = `<strong>${filtered.length} de ${data.length} serviços</strong> · ${hint}`;
   el('cards').innerHTML = filtered.map((r, i) => card(r, i, family)).join('');
 }
 
-let index = 0;
-for (const id of keys) {
-  el('zoomFamily').add(new Option(id === 'ti' ? 'Tabler A' : meta[id][0], id));
-  if (id === 'ti') el('zoomFamily').add(new Option('Tabler B', 'alt'));
-}
+// A ampliação permite explorar os dois desenhos sem alterar os filtros da lista.
+let zoomChoice;
 function showPair() {
   const r = filtered[index];
   const family = el('zoomFamily').value;
-  const name = family === 'alt' ? r.alt : r.names[family];
+  const { name, url } = option(r, family, zoomChoice);
   el('zoomTitle').textContent = r.title;
   el('reference').textContent = reference(r) + ' · SVG';
   el('zoomOriginal').src = imagePath(r, 'old');
-  el('zoomIcon').src = imagePath(r, family);
+  el('zoomIcon').src = url;
   el('zoomNote').textContent = family === 'bl' ? words(name) : name;
   el('position').textContent = index + 1 + ' de ' + filtered.length;
   el('prev').disabled = el('next').disabled = filtered.length === 1;
+  for (const b of document.querySelectorAll('#zoom [data-zoom]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.zoom === zoomChoice));
+  }
+}
+el('zoomFamily').onchange = () => {
+  zoomChoice = choices[el('zoomFamily').value];
+  showPair();
+};
+for (const b of document.querySelectorAll('#zoom [data-zoom]')) {
+  b.onclick = () => {
+    zoomChoice = b.dataset.zoom;
+    showPair();
+  };
 }
 el('cards').onclick = (event) => {
   const button = event.target.closest('.enlarge');
   if (!button) return;
   index = Number(button.dataset.index);
   el('zoomFamily').value = el('family').value || (currentMode === 'old' ? 'ti' : currentMode);
-  showPair();
+  el('zoomFamily').onchange();
   el('zoom').showModal();
 };
 el('prev').onclick = () => {
@@ -286,10 +276,10 @@ el('next').onclick = () => {
   index = (index + 1) % filtered.length;
   showPair();
 };
-el('zoomFamily').onchange = showPair;
 el('size').onchange = () =>
   document.body.style.setProperty('--size', parseInt(el('size').value, 10) + 'px');
 el('search').oninput = draw;
 for (const id of ['source', 'family', 'level']) el(id).onchange = draw;
-preview('bl');
+init();
+preview(currentMode);
 draw();

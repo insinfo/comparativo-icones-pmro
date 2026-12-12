@@ -17,15 +17,16 @@
         </nav>
         <small>Rio das Ostras &nbsp; / &nbsp; Portal 2026</small>
         <h1>Ícones do portal municipal</h1>
-        <p>Nove famílias para 72 serviços · 72 referências em SVG, incluindo 11 redesenhos</p>
+        <p>72 serviços · 9 famílias · 2 alternativas por família</p>
       </div>
     </header>
     <main>
       <section>
         <div class="bar">
           <h2>Acesso rápido · Cidadão</h2>
-          <div class="modes" id="modes" aria-label="Família da prévia" role="group"></div>
+          <span class="instruction">Escolha A ou B em cada família para atualizar as duas seções.</span>
         </div>
+        <div class="modes" id="modes" aria-label="Família da prévia" role="group"></div>
         <div id="preview"></div>
         <p class="note" id="previewNote" aria-live="polite"></p>
       </section>
@@ -37,9 +38,9 @@
           </div>
         </div>
         <p class="note">
-          Selecione uma família abaixo para destacá-la nos 72 serviços. “Próximo” preserva a figura
-          principal, “Por conceito” usa outra associação e “Revisar” indica risco de confusão ou perda de
-          uma sigla.
+          Clique no nome para destacar a família. A e B alternam os ícones e atualizam as contagens.
+          “Próximo” preserva a figura principal, “Por conceito” usa outra associação e “Revisar” indica
+          risco de confusão ou perda de uma sigla.
         </p>
         <div id="scores"></div>
         <div class="tools">
@@ -116,7 +117,13 @@
           <img id="zoomOriginal" alt="" />
         </figure>
         <figure>
-          <select id="zoomFamily" aria-label="Família para comparar"></select>
+          <div class="zoom-controls">
+            <select id="zoomFamily" aria-label="Família para comparar"></select>
+            <div class="variants" role="group" aria-label="Alternativa na ampliação">
+              <button data-zoom="A" aria-label="Ampliar alternativa A">A</button>
+              <button data-zoom="B" aria-label="Ampliar alternativa B">B</button>
+            </div>
+          </div>
           <img id="zoomIcon" alt="" />
         </figure>
       </div>

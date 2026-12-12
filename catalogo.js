@@ -118,6 +118,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "file-search",
+      "im": "File-Search",
+      "bl": "SearchAndAddNewFileInFolder",
+      "ti": "file-text-search",
+      "fa": "folder-open",
+      "sl": "definition-search-book",
+      "ph": "file-text",
+      "ms": "find_in_page",
+      "ui": "search-alt"
+    },
+    "codeB": "U+E8AD",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "B"
     }
   },
   {
@@ -152,6 +175,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "user-search",
+      "im": "Find-User",
+      "bl": "AvatarOfABusinessmanWithBriefcase",
+      "ti": "briefcase",
+      "fa": "user-tie",
+      "sl": "briefcase-dollar",
+      "ph": "briefcase",
+      "ms": "work",
+      "ui": "user-check"
+    },
+    "codeB": "U+E8C1",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -186,6 +232,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "gavel",
+      "im": "Bank",
+      "bl": "MaleJudgeSittingInTheCourtroomProfessionalAvatar",
+      "ti": "gavel",
+      "fa": "gavel",
+      "sl": "justice-hammer",
+      "ph": "gavel",
+      "ms": "gavel",
+      "ui": "balance-scale"
+    },
+    "codeB": "U+E68B",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -220,6 +289,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "trophy",
+      "im": "Soccer-Ball",
+      "bl": "SoccerBallInflatedWithAirToBecomeLighter",
+      "ti": "ball-football",
+      "fa": "flag-checkered",
+      "sl": "ball",
+      "ph": "flag-checkered",
+      "ms": "stadium",
+      "ui": "trophy"
+    },
+    "codeB": "U+EC8B",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "A",
+      "ui": "B"
     }
   },
   {
@@ -254,6 +346,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "medal",
+      "im": "Sports-Shirt",
+      "bl": "ArcheryAsOneOfTheSportsOlympics",
+      "ti": "olympics",
+      "fa": "medal",
+      "sl": "ball",
+      "ph": "trophy",
+      "ms": "trophy",
+      "ui": "trophy"
+    },
+    "codeB": "U+ECBF",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -288,6 +403,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-warning",
+      "im": "Information",
+      "bl": "InformationSignOrNoticeBoardAtStation",
+      "ti": "file-info",
+      "fa": "file-circle-exclamation",
+      "sl": "information-circle",
+      "ph": "info",
+      "ms": "info",
+      "ui": "info-circle"
+    },
+    "codeB": "U+E9E6",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "A",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -322,6 +460,29 @@ const data = [
       "lu": "C",
       "im": "C",
       "bl": "C"
+    },
+    "namesB": {
+      "lu": "file-badge",
+      "im": "Handshake",
+      "bl": "JobWebsiteForATeamWorkAndForJoiningTheWorkforce",
+      "ti": "file-certificate",
+      "fa": "file-contract",
+      "sl": "business-handshake",
+      "ph": "files",
+      "ms": "contract",
+      "ui": "file-contract"
+    },
+    "codeB": "U+E993",
+    "gradesB": {
+      "lu": "C",
+      "im": "C",
+      "bl": "C",
+      "ti": "B",
+      "fa": "C",
+      "sl": "B",
+      "ph": "C",
+      "ms": "C",
+      "ui": "C"
     }
   },
   {
@@ -356,6 +517,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "C"
+    },
+    "namesB": {
+      "lu": "clipboard-check",
+      "im": "File-Clipboard",
+      "bl": "TodoListWithTickBoxesAtLeftSide",
+      "ti": "checklist",
+      "fa": "pen-to-square",
+      "sl": "clipboard-check",
+      "ph": "clipboard-text",
+      "ms": "quiz",
+      "ui": "file-check-alt"
+    },
+    "codeB": "U+E891",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "A",
+      "ui": "B"
     }
   },
   {
@@ -390,6 +574,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "users-round",
+      "im": "Business-Mens",
+      "bl": "UseChatBoxToSendImmediateMessages",
+      "ti": "users-group",
+      "fa": "users",
+      "sl": "user-multiple-group",
+      "ph": "chats",
+      "ms": "forum",
+      "ui": "comments"
+    },
+    "codeB": "U+E700",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -424,6 +631,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "receipt-text",
+      "im": "Receipt",
+      "bl": "ChequeBookLeavesForMoneyWithdrawalFromBankAccount",
+      "ti": "receipt-dollar",
+      "fa": "money-check",
+      "sl": "receipt",
+      "ph": "money-wavy",
+      "ms": "receipt_long",
+      "ui": "bill"
+    },
+    "codeB": "U+EBC7",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -458,6 +688,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "handshake",
+      "im": "File-Edit",
+      "bl": "MoneyTransferCheckSignatureTransferMoneyOrder",
+      "ti": "file-text-check",
+      "fa": "handshake",
+      "sl": "pen-draw",
+      "ph": "handshake",
+      "ms": "handshake",
+      "ui": "file-edit-alt"
+    },
+    "codeB": "U+E899",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -492,6 +745,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "file-pen-line",
+      "im": "File-Settings",
+      "bl": "MaleConstructionWorkerWearingSafetyHelmet",
+      "ti": "file-settings",
+      "fa": "file-signature",
+      "sl": "office-worker",
+      "ph": "file-text",
+      "ms": "engineering",
+      "ui": "constructor"
+    },
+    "codeB": "U+E8AE",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "B",
+      "ph": "A",
+      "ms": "B",
+      "ui": "A"
     }
   },
   {
@@ -526,6 +802,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-down",
+      "im": "File-Download",
+      "bl": "DownloadDocumentFileToLocalStorageFolder",
+      "ti": "transfer-in",
+      "fa": "right-to-bracket",
+      "sl": "inbox-tray-1",
+      "ph": "download-simple",
+      "ms": "download",
+      "ui": "file-download-alt"
+    },
+    "codeB": "U+E898",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -560,6 +859,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-up",
+      "im": "File-Upload",
+      "bl": "UploadFilesOnWebViaDesktopComputer",
+      "ti": "transfer-out",
+      "fa": "right-from-bracket",
+      "sl": "send-email",
+      "ph": "upload-simple",
+      "ms": "upload",
+      "ui": "file-upload-alt"
+    },
+    "codeB": "U+E8B3",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -594,6 +916,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "folder-minus",
+      "im": "Folder-Block",
+      "bl": "DeleteOrRemovalOfUnnecessaryFolders",
+      "ti": "folder",
+      "fa": "folder-closed",
+      "sl": "file-remove-alternate",
+      "ph": "folder-minus",
+      "ms": "folder",
+      "ui": "folder-minus"
+    },
+    "codeB": "U+E8EF",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "B",
+      "fa": "A",
+      "sl": "B",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -628,6 +973,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "house-heart",
+      "im": "Baby-Clothes",
+      "bl": "BassinetABabySpecificBed",
+      "ti": "home-heart",
+      "fa": "children",
+      "sl": "home-4",
+      "ph": "baby-carriage",
+      "ms": "crib",
+      "ui": "kid"
+    },
+    "codeB": "U+E678",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "B",
+      "ms": "B",
+      "ui": "A"
     }
   },
   {
@@ -662,6 +1030,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "contact",
+      "im": "Money-Bag",
+      "bl": "TrendyTopSellingMensWallet",
+      "ti": "users-dollar",
+      "fa": "address-book",
+      "sl": "user-identifier-card",
+      "ph": "user-list",
+      "ms": "account_balance_wallet",
+      "ui": "users-alt"
+    },
+    "codeB": "U+EAC7",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "B",
+      "ms": "B",
+      "ui": "A"
     }
   },
   {
@@ -696,6 +1087,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "database",
+      "im": "Data-Sharing",
+      "bl": "UnlockedComputerEasyToAccess",
+      "ti": "database-export",
+      "fa": "database",
+      "sl": "database",
+      "ph": "database",
+      "ms": "database",
+      "ui": "database"
+    },
+    "codeB": "U+E7F0",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -730,6 +1144,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "trending-down",
+      "im": "Receipt-2",
+      "bl": "BarChartWithLineGraphInADecline",
+      "ti": "cash-minus",
+      "fa": "arrow-trend-down",
+      "sl": "graph-arrow-decrease",
+      "ph": "trend-down",
+      "ms": "trending_down",
+      "ui": "chart-down"
+    },
+    "codeB": "U+EBC4",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -764,6 +1201,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "plane",
+      "im": "Plane",
+      "bl": "FreeCouponOfAFlightTicket",
+      "ti": "plane-departure",
+      "fa": "plane-departure",
+      "sl": "airport-plane",
+      "ph": "airplane-takeoff",
+      "ms": "flight_takeoff",
+      "ui": "plane-departure"
+    },
+    "codeB": "U+EB7D",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -798,6 +1258,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "book-open-text",
+      "im": "File-TextImage",
+      "bl": "NewsArticleWithImageAttachedAtLeft",
+      "ti": "article",
+      "fa": "book-open",
+      "sl": "multiple-file-2",
+      "ph": "article",
+      "ms": "article",
+      "ui": "file-alt"
+    },
+    "codeB": "U+E8B0",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -832,6 +1315,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-pen-line",
+      "im": "File-ClipboardFileText",
+      "bl": "PaperClipWithNotepadAttachmentIsolatedInWhiteBackground",
+      "ti": "file-pencil",
+      "fa": "file-circle-plus",
+      "sl": "pen-3",
+      "ph": "file-plus",
+      "ms": "post_add",
+      "ui": "file-plus-alt"
+    },
+    "codeB": "U+E892",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -866,6 +1372,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "presentation",
+      "im": "University",
+      "bl": "OldSchoolBuildingIsolatedOnAWhiteBackground",
+      "ti": "school",
+      "fa": "school",
+      "sl": "book-reading",
+      "ph": "chalkboard",
+      "ms": "local_library",
+      "ui": "university"
+    },
+    "codeB": "U+EDA4",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -900,6 +1429,29 @@ const data = [
       "lu": "C",
       "im": "C",
       "bl": "C"
+    },
+    "namesB": {
+      "lu": "heart-pulse",
+      "im": "Medical-Sign",
+      "bl": "MaleDoctorCarryingStethoscopeAroundNeck",
+      "ti": "medical-cross",
+      "fa": "heart-pulse",
+      "sl": "medical-cross-symbol",
+      "ph": "heartbeat",
+      "ms": "health_and_safety",
+      "ui": "heartbeat"
+    },
+    "codeB": "U+EAA8",
+    "gradesB": {
+      "lu": "C",
+      "im": "C",
+      "bl": "C",
+      "ti": "C",
+      "fa": "C",
+      "sl": "C",
+      "ph": "C",
+      "ms": "C",
+      "ui": "C"
     }
   },
   {
@@ -934,6 +1486,29 @@ const data = [
       "lu": "C",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "trophy",
+      "im": "Flag-2",
+      "bl": "ChairsInStadiumForAudienceToWatchSports",
+      "ti": "ball-football",
+      "fa": "futbol",
+      "sl": "ball",
+      "ph": "soccer-ball",
+      "ms": "sports_soccer",
+      "ui": "football"
+    },
+    "codeB": "U+E8D8",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -968,6 +1543,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "workflow",
+      "im": "Network",
+      "bl": "FlowChartWithHierarchyOrganizationListLayout",
+      "ti": "hierarchy-2",
+      "fa": "diagram-project",
+      "sl": "user-multiple-group",
+      "ph": "graph",
+      "ms": "hub",
+      "ui": "folder-network"
+    },
+    "codeB": "U+EAFA",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "B",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1002,6 +1600,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "building-2",
+      "im": "Office",
+      "bl": "IdentityCardUsedAsProofOfOwn",
+      "ti": "building-cog",
+      "fa": "sitemap",
+      "sl": "office-building-1",
+      "ph": "buildings",
+      "ms": "corporate_fare",
+      "ui": "building"
+    },
+    "codeB": "U+EB12",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "A",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1036,6 +1657,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "ticket",
+      "im": "Calendar-4",
+      "bl": "AddANewCalendarEventScheduleAndMeeting",
+      "ti": "theater",
+      "fa": "masks-theater",
+      "sl": "ticket-1",
+      "ph": "ticket",
+      "ms": "confirmation_number",
+      "ui": "ticket"
+    },
+    "codeB": "U+E70B",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1070,6 +1714,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "chart-pie",
+      "im": "Money-Bag",
+      "bl": "BasicCalculatorForAccountingPurposeAndOtherUse",
+      "ti": "settings-dollar",
+      "fa": "chart-pie",
+      "sl": "graph",
+      "ph": "chart-pie",
+      "ms": "account_balance_wallet",
+      "ui": "chart-pie-alt"
+    },
+    "codeB": "U+EAC7",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1104,6 +1771,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "megaphone",
+      "im": "Megaphone",
+      "bl": "MegaphoneADeviceForRaisingSound",
+      "ti": "message-check",
+      "fa": "bullhorn",
+      "sl": "announcement-megaphone",
+      "ph": "megaphone",
+      "ms": "campaign",
+      "ui": "megaphone"
+    },
+    "codeB": "U+EAAC",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "A",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1138,6 +1828,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "clipboard-check",
+      "im": "Folder-Search",
+      "bl": "BarChartFileInQueueToBeVerified",
+      "ti": "file-text-search",
+      "fa": "file-circle-check",
+      "sl": "clipboard-check",
+      "ph": "clipboard-text",
+      "ms": "contract_edit",
+      "ui": "file-check-alt"
+    },
+    "codeB": "U+E905",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "B",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1172,6 +1885,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "message-square-text",
+      "im": "Speach-Bubbles",
+      "bl": "LineChartSendOverMessageSpeechBubble",
+      "ti": "message-circle-dollar",
+      "fa": "comment-dollar",
+      "sl": "chat-two-bubbles-oval",
+      "ph": "chat-circle-dots",
+      "ms": "chat",
+      "ui": "comment-dots"
+    },
+    "codeB": "U+ECAA",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1206,6 +1942,29 @@ const data = [
       "lu": "C",
       "im": "C",
       "bl": "C"
+    },
+    "namesB": {
+      "lu": "palette",
+      "im": "Paint-Brush",
+      "bl": "MusicPlaylistLibraryOfMultipleArtistSongs",
+      "ti": "theater",
+      "fa": "palette",
+      "sl": "paint-palette",
+      "ph": "palette",
+      "ms": "palette",
+      "ui": "music"
+    },
+    "codeB": "U+EB31",
+    "gradesB": {
+      "lu": "C",
+      "im": "C",
+      "bl": "C",
+      "ti": "C",
+      "fa": "C",
+      "sl": "C",
+      "ph": "C",
+      "ms": "C",
+      "ui": "C"
     }
   },
   {
@@ -1240,6 +1999,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "users-round",
+      "im": "Business-ManWoman",
+      "bl": "TeamHierarchyFlowchartOnAWebBrowser",
+      "ti": "user-cog",
+      "fa": "people-group",
+      "sl": "user-multiple-group",
+      "ph": "users-three",
+      "ms": "groups",
+      "ui": "users-alt"
+    },
+    "codeB": "U+E6FF",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1274,6 +2056,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "warehouse",
+      "im": "Building",
+      "bl": "MaleBasketballPlayerWithBall",
+      "ti": "building-warehouse",
+      "fa": "warehouse",
+      "sl": "building-2",
+      "ph": "building",
+      "ms": "sports_soccer",
+      "ui": "basketball"
+    },
+    "codeB": "U+E6FA",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "B",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1308,6 +2113,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "settings",
+      "im": "Gears",
+      "bl": "DesktopComputerOperatingSystemSettingAndMaintenance",
+      "ti": "world-cog",
+      "fa": "gears",
+      "sl": "database-setting",
+      "ph": "gear-six",
+      "ms": "admin_panel_settings",
+      "ui": "setting"
+    },
+    "codeB": "U+E946",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1342,6 +2170,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "syringe",
+      "im": "Virus",
+      "bl": "FindingACorrectMedicineForInjectionShot",
+      "ti": "vaccine",
+      "fa": "syringe",
+      "sl": "medical-files-report-history",
+      "ph": "syringe",
+      "ms": "coronavirus",
+      "ui": "medical-drip"
+    },
+    "codeB": "U+EDDA",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "A",
+      "ms": "A",
+      "ui": "B"
     }
   },
   {
@@ -1376,6 +2227,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "book-marked",
+      "im": "Book",
+      "bl": "LawBookCompilationOfRulesAndPrinciples",
+      "ti": "license",
+      "fa": "book-bookmark",
+      "sl": "justice-scale-2",
+      "ph": "book-bookmark",
+      "ms": "menu_book",
+      "ui": "book-open"
+    },
+    "codeB": "U+E6D4",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1410,6 +2284,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "library",
+      "im": "Books",
+      "bl": "BookshelfUsedToStoreBooks",
+      "ti": "books",
+      "fa": "book",
+      "sl": "book-reading",
+      "ph": "books",
+      "ms": "library_books",
+      "ui": "books"
+    },
+    "codeB": "U+E6D7",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1444,6 +2341,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "landmark",
+      "im": "Bank",
+      "bl": "APercentageOfTheOffseasonSales",
+      "ti": "file-percent",
+      "fa": "building-columns",
+      "sl": "bank",
+      "ph": "bank",
+      "ms": "account_balance",
+      "ui": "university"
+    },
+    "codeB": "U+E68B",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1478,6 +2398,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "scale",
+      "im": "Scale",
+      "bl": "CourtroomJudgeByProfessionWearingMask",
+      "ti": "gavel",
+      "fa": "scale-balanced",
+      "sl": "justice-scale-1",
+      "ph": "scales",
+      "ms": "balance",
+      "ui": "balance-scale"
+    },
+    "codeB": "U+EC26",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1512,6 +2455,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-signature",
+      "im": "File-Edit",
+      "bl": "JudgeWithMiddlePartedHairHavingMaskOn",
+      "ti": "contract",
+      "fa": "file-contract",
+      "sl": "business-handshake",
+      "ph": "file-text",
+      "ms": "contract",
+      "ui": "file-contract"
+    },
+    "codeB": "U+E899",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1546,6 +2512,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "hammer",
+      "im": "Wrench",
+      "bl": "FixingAScrewToTightenWithWrench",
+      "ti": "tool",
+      "fa": "hammer",
+      "sl": "cog",
+      "ph": "hammer",
+      "ms": "handyman",
+      "ui": "setting"
+    },
+    "codeB": "U+EE15",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1580,6 +2569,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-text",
+      "im": "Billing",
+      "bl": "BillingReceiptMadeThroughComputer",
+      "ti": "receipt",
+      "fa": "receipt",
+      "sl": "bill-1",
+      "ph": "invoice",
+      "ms": "receipt_long",
+      "ui": "bill"
+    },
+    "codeB": "U+E6BB",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1614,6 +2626,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "bell-ring",
+      "im": "Bell",
+      "bl": "HandbellForNotificationAlertAndAlarmDigitalGlyph",
+      "ti": "bell-exclamation",
+      "fa": "bell",
+      "sl": "ringing-bell-notification",
+      "ph": "bell-ringing",
+      "ms": "notifications_active",
+      "ui": "bell"
+    },
+    "codeB": "U+E6AC",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1648,6 +2683,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "calculator",
+      "im": "Calculator",
+      "bl": "ClipboardMoneyWithDollarSignRepresentingFinancialReport",
+      "ti": "moneybag-edit",
+      "fa": "calculator",
+      "sl": "calculator-1",
+      "ph": "calculator",
+      "ms": "calculate",
+      "ui": "calculator"
+    },
+    "codeB": "U+E708",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1682,6 +2740,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "users-round",
+      "im": "Business-ManWoman",
+      "bl": "CoworkersPartnershipRelationWithLinkedNetworkLayout",
+      "ti": "users-check",
+      "fa": "people-group",
+      "sl": "user-multiple-group",
+      "ph": "users-three",
+      "ms": "groups",
+      "ui": "user-check"
+    },
+    "codeB": "U+E6FF",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1716,6 +2797,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "map-pinned",
+      "im": "Tree",
+      "bl": "WoodenBenchKeptInAPark",
+      "ti": "map-pinned",
+      "fa": "map-location-dot",
+      "sl": "map-fold",
+      "ph": "map-trifold",
+      "ms": "map",
+      "ui": "map"
+    },
+    "codeB": "U+ED74",
+    "gradesB": {
+      "lu": "A",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1750,6 +2854,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "messages-square",
+      "im": "Speach-Bubbles",
+      "bl": "QuestionMarkForTheHelpAndQueries",
+      "ti": "message-circle-question",
+      "fa": "comments",
+      "sl": "chat-bubble-square-question",
+      "ph": "chats-circle",
+      "ms": "chat",
+      "ui": "comments"
+    },
+    "codeB": "U+ECAA",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1784,6 +2911,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "file-check-2",
+      "im": "File-Graph",
+      "bl": "BooksOnCommerceAndAccountingAndChart",
+      "ti": "cash-check",
+      "fa": "file-circle-check",
+      "sl": "bill-4",
+      "ph": "check-square",
+      "ms": "fact_check",
+      "ui": "clipboard-notes"
+    },
+    "codeB": "U+E89D",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1818,6 +2968,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "hand-heart",
+      "im": "Love-User",
+      "bl": "UserInsuredWithDrugAndLifeInsurancePlan",
+      "ti": "shield-heart",
+      "fa": "shield-heart",
+      "sl": "user-protection-2",
+      "ph": "shield-check",
+      "ms": "health_and_safety",
+      "ui": "shield-plus"
+    },
+    "codeB": "U+EA64",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1852,6 +3025,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "scan-line",
+      "im": "Security-Camera",
+      "bl": "BuildingEquippedWithASatelliteDish",
+      "ti": "radar",
+      "fa": "camera-retro",
+      "sl": "location-target-1",
+      "ph": "crosshair",
+      "ms": "speed",
+      "ui": "camera"
+    },
+    "codeB": "U+EC3A",
+    "gradesB": {
+      "lu": "A",
+      "im": "C",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "A",
+      "ph": "A",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -1886,6 +3082,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "chart-column-increasing",
+      "im": "Line-Chart",
+      "bl": "BarChartWithLineGraphInUptrend",
+      "ti": "chart-histogram",
+      "fa": "chart-line",
+      "sl": "graph-arrow-increase",
+      "ph": "chart-bar",
+      "ms": "trending_up",
+      "ui": "chart-bar"
+    },
+    "codeB": "U+EA45",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1920,6 +3139,29 @@ const data = [
       "lu": "A",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "banknote-arrow-up",
+      "im": "Coins-2",
+      "bl": "MoneyGrowthAndInvestmentConceptWithPotAndLeafAsMoney",
+      "ti": "cash-plus",
+      "fa": "money-bill-wave",
+      "sl": "dollar-coin-1",
+      "ph": "coins",
+      "ms": "payments",
+      "ui": "money-bill"
+    },
+    "codeB": "U+E79B",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1954,6 +3196,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "shield-check",
+      "im": "Shield",
+      "bl": "SecureFileStorageOnCompanyServerForLineGraph",
+      "ti": "file-info",
+      "fa": "scale-balanced",
+      "sl": "shield-1",
+      "ph": "file-lock",
+      "ms": "verified_user",
+      "ui": "lock-access"
+    },
+    "codeB": "U+EC4F",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -1988,6 +3253,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "chart-no-axes-combined",
+      "im": "Bar-Chart",
+      "bl": "PieChartDesignOnAOfficeComputer",
+      "ti": "report-analytics",
+      "fa": "chart-line",
+      "sl": "graph-bar-increase",
+      "ph": "presentation-chart",
+      "ms": "monitoring",
+      "ui": "chart-line"
+    },
+    "codeB": "U+E68C",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2022,6 +3310,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "send",
+      "im": "Mail-Money",
+      "bl": "TransferMoneyElectronicallyWithInternet",
+      "ti": "cash-move",
+      "fa": "money-bill-wave",
+      "sl": "arrow-transfer-diagonal-1",
+      "ph": "currency-dollar",
+      "ms": "send_money",
+      "ui": "exchange"
+    },
+    "codeB": "U+EA7D",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2056,6 +3367,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "messages-square",
+      "im": "Speach-Bubbles",
+      "bl": "MaleJudgeSittingInTheCourtroomProfessionalAvatar",
+      "ti": "messages",
+      "fa": "comments",
+      "sl": "chat-bubble-text-square",
+      "ph": "chats",
+      "ms": "forum",
+      "ui": "comments"
+    },
+    "codeB": "U+ECAA",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2090,6 +3424,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "building-2",
+      "im": "Security-Block",
+      "bl": "NoEntrySignWithForbiddenRoadSign",
+      "ti": "file-check",
+      "fa": "ban",
+      "sl": "browser-block",
+      "ph": "prohibit",
+      "ms": "block",
+      "ui": "ban"
+    },
+    "codeB": "U+EC38",
+    "gradesB": {
+      "lu": "C",
+      "im": "B",
+      "bl": "B",
+      "ti": "C",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -2124,6 +3481,29 @@ const data = [
       "lu": "B",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "chart-column",
+      "im": "File-Chart",
+      "bl": "BarChartMadeOnALaptopComputer",
+      "ti": "device-desktop-dollar",
+      "fa": "chart-line",
+      "sl": "graph",
+      "ph": "graph",
+      "ms": "finance",
+      "ui": "chart-line"
+    },
+    "codeB": "U+E890",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2158,6 +3538,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "map-pin",
+      "im": "Office",
+      "bl": "OfficeBuildingAndLocationOnAWebBrowser",
+      "ti": "building-pin",
+      "fa": "map-location-dot",
+      "sl": "location-pin-3",
+      "ph": "map-pin",
+      "ms": "location_on",
+      "ui": "map-marker"
+    },
+    "codeB": "U+EB12",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -2192,6 +3595,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "waves",
+      "im": "Rain-Drop",
+      "bl": "WaterSupplyProvidedThroughADrinkingFountain",
+      "ti": "pipeline",
+      "fa": "water",
+      "sl": "water-glass",
+      "ph": "waves",
+      "ms": "water",
+      "ui": "raindrops-alt"
+    },
+    "codeB": "U+EBBF",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2226,6 +3652,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "lamp",
+      "im": "Lamp",
+      "bl": "RechargeableLightBulbForIllumination",
+      "ti": "building-bolt",
+      "fa": "bolt",
+      "sl": "street-road",
+      "ph": "lightning",
+      "ms": "bolt",
+      "ui": "bolt"
+    },
+    "codeB": "U+EA0E",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "A",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -2260,6 +3709,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "house-plus",
+      "im": "Home-2",
+      "bl": "CommonHomepageOfAWebsite",
+      "ti": "home",
+      "fa": "house-chimney",
+      "sl": "home-4",
+      "ph": "house",
+      "ms": "home_work",
+      "ui": "house-user"
+    },
+    "codeB": "U+E9B8",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2294,6 +3766,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "clipboard-check",
+      "im": "File-ClipboardFileText",
+      "bl": "TodoListOfTaskAndWishlistMemo",
+      "ti": "clipboard-check",
+      "fa": "file-circle-check",
+      "sl": "task-list",
+      "ph": "list-checks",
+      "ms": "fact_check",
+      "ui": "file-check-alt"
+    },
+    "codeB": "U+E892",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2328,6 +3823,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "B"
+    },
+    "namesB": {
+      "lu": "calendar-check",
+      "im": "Calendar-2",
+      "bl": "CalendarADaymanagementSystem",
+      "ti": "calendar-event",
+      "fa": "calendar-check",
+      "sl": "calendar-jump-to-date",
+      "ph": "calendar-check",
+      "ms": "calendar_month",
+      "ui": "calendar"
+    },
+    "codeB": "U+E709",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2362,6 +3880,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "cross",
+      "im": "First-Aid",
+      "bl": "MedicineMainlyACapsuleToFightAgainstVirus",
+      "ti": "first-aid-kit",
+      "fa": "pills",
+      "sl": "medical-bag",
+      "ph": "first-aid-kit",
+      "ms": "medication",
+      "ui": "capsule"
+    },
+    "codeB": "U+E8CE",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2396,6 +3937,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "bus",
+      "im": "Bus",
+      "bl": "MidibusACommonPublicTransport",
+      "ti": "bus",
+      "fa": "bus-simple",
+      "sl": "school-bus-side",
+      "ph": "van",
+      "ms": "airport_shuttle",
+      "ui": "bus-alt"
+    },
+    "codeB": "U+E6FD",
+    "gradesB": {
+      "lu": "A",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "A",
+      "sl": "A",
+      "ph": "A",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2430,6 +3994,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "graduation-cap",
+      "im": "Teacher",
+      "bl": "StudentIdCardFormatWithHeaderOnTop",
+      "ti": "school",
+      "fa": "user-graduate",
+      "sl": "business-user-curriculum",
+      "ph": "graduation-cap",
+      "ms": "school",
+      "ui": "graduation-cap"
+    },
+    "codeB": "U+ED21",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "A",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -2464,6 +4051,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "graduation-cap",
+      "im": "Books",
+      "bl": "SchoolBackpackIsolatedOnAWhiteBackground",
+      "ti": "school",
+      "fa": "graduation-cap",
+      "sl": "book-reading",
+      "ph": "graduation-cap",
+      "ms": "history_edu",
+      "ui": "book-open"
+    },
+    "codeB": "U+E6D7",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "B",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   },
   {
@@ -2498,6 +4108,29 @@ const data = [
       "lu": "A",
       "im": "A",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "heart-pulse",
+      "im": "Hospital-2",
+      "bl": "FamilyCareHospitalWithPlusLogotypeLayout",
+      "ti": "building-hospital-pin",
+      "fa": "house-medical",
+      "sl": "hospital-sign-square",
+      "ph": "first-aid-kit",
+      "ms": "medical_services",
+      "ui": "clinic-medical"
+    },
+    "codeB": "U+E9C4",
+    "gradesB": {
+      "lu": "B",
+      "im": "A",
+      "bl": "A",
+      "ti": "A",
+      "fa": "B",
+      "sl": "A",
+      "ph": "B",
+      "ms": "A",
+      "ui": "A"
     }
   },
   {
@@ -2532,6 +4165,29 @@ const data = [
       "lu": "B",
       "im": "B",
       "bl": "A"
+    },
+    "namesB": {
+      "lu": "message-circle-question-mark",
+      "im": "Info-Window",
+      "bl": "AvailabilityOfAllTimeCustomerService",
+      "ti": "id",
+      "fa": "circle-question",
+      "sl": "information-circle",
+      "ph": "question",
+      "ms": "contact_support",
+      "ui": "question-circle"
+    },
+    "codeB": "U+E9E5",
+    "gradesB": {
+      "lu": "B",
+      "im": "B",
+      "bl": "B",
+      "ti": "B",
+      "fa": "B",
+      "sl": "A",
+      "ph": "B",
+      "ms": "B",
+      "ui": "B"
     }
   }
 ];

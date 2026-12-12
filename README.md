@@ -6,16 +6,16 @@ Compare nove famílias de ícones em 72 serviços do Portal 2026. Para usar offl
 
 ## Como comparar
 
-1. Escolha uma família em **Acesso rápido** para testar os nove atalhos. No Tabler, alterne entre A e B.
-2. Clique no resumo de uma família para destacá-la. Combine a busca com os filtros de origem e semelhança.
-3. Ajuste o tamanho para 28, 45, 64 ou 96 px. Use **Ampliar** para comparar a referência lado a lado com qualquer opção e navegar pelos serviços filtrados.
+1. Escolha uma família em **Acesso rápido** para testar os nove atalhos. Cada aba tem duas opções, **A** e **B**.
+2. Em **Comparação por serviço**, clique no nome para destacar uma família ou use **A** e **B** para trocar seus 72 ícones. As duas seções compartilham a escolha de cada família. Combine a busca com os filtros de origem e semelhança.
+3. Ajuste o tamanho para 28, 45, 64 ou 96 px. Use **Ampliar** para comparar a referência lado a lado com qualquer opção e navegar pelos serviços filtrados. As trocas na ampliação preservam as escolhas da lista.
 4. Clique nos nomes sublinhados para baixar os SVGs individuais. O [mapeamento em CSV](mapeamento.csv) conserva os nomes dos arquivos originais e as avaliações.
 
-As classificações refletem a semelhança visual avaliada para o portal. A contagem do Tabler considera a alternativa A.
+As classificações refletem a semelhança visual avaliada para o portal. As contagens, os filtros, a busca e os downloads acompanham a alternativa selecionada em cada família.
 
 ## Arquivos
 
-Cada serviço tem 11 SVGs em [icones](icones), um por pasta. A referência é um dos 61 vetores municipais ou um dos 11 redesenhos feitos a partir de PNGs. O filtro **Redesenhos em SVG** identifica essas aproximações. Todos os ícones usam coordenadas vetoriais e escala proporcional.
+Cada serviço tem 19 SVGs em [icones](icones), incluindo uma referência e 18 sugestões. Cada família possui uma pasta para A e outra com sufixo -b para B. A referência é um dos 61 vetores municipais ou um dos 11 redesenhos feitos a partir de PNGs. O filtro **Redesenhos em SVG** identifica essas aproximações. Todos os ícones usam coordenadas vetoriais e escala proporcional.
 
 | Pasta | Conteúdo |
 | --- | --- |
@@ -44,4 +44,4 @@ Para republicar a versão atual, abra o fluxo, escolha **Run workflow** e seleci
 
 ## Verificação
 
-Com Python 3.10+ e Chrome ou Chromium, execute `python testes/verificar.py`. Se necessário, indique o executável na variável de ambiente `CHROME`. A rotina confere os 792 vetores, os links de download, as abas, a busca, os filtros e a ampliação nas larguras de 390 e 1440 px.
+Com Python 3.10+ e Chrome ou Chromium, execute `python testes/verificar.py`. Se necessário, indique o executável na variável de ambiente `CHROME`. A rotina confere os 1.368 vetores, os links de download, as abas, a busca, os filtros e a ampliação nas larguras de 390 e 1440 px.

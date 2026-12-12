@@ -12,7 +12,12 @@ browser = os.getenv("CHROME") or shutil.which("chromium") or shutil.which("googl
     r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 )
 files = list((ROOT / "icones").rglob("*.svg"))
-assert len(files) == 792
+assert len(files) == 1368
+for folder in (ROOT / "icones").glob("*-b"):
+    assert len(list(folder.glob("*.svg"))) == 72
+    for file in folder.glob("*.svg"):
+        original = folder.with_name(folder.name[:-2]) / file.name
+        assert ET.tostring(ET.parse(original).getroot()) != ET.tostring(ET.parse(file).getroot()), file
 for file in files:
     svg = ET.parse(file).getroot()
     assert svg.tag == "{http://www.w3.org/2000/svg}svg" and "viewBox" in svg.attrib, file
@@ -30,8 +35,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         cmd = [browser, "--headless=new", "--disable-gpu", "--no-first-run",
                "--disable-background-networking", "--disable-extensions",
                f"--user-data-dir={tmp}/profile{width}", f"--window-size={width},920",
-               "--virtual-time-budget=9000", "--dump-dom", page.as_uri()]
-        result = subprocess.run(cmd, capture_output=True, timeout=90, check=True)
+               "--virtual-time-budget=30000", "--dump-dom", page.as_uri()]
+        result = subprocess.run(cmd, capture_output=True, timeout=120, check=True)
         title = re.search(r"<title>(.*?)</title>", result.stdout.decode("utf-8")).group(1)
         print(width, title, flush=True)
         assert title == "APROVADO", title

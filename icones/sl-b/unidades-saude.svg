@@ -1,0 +1,13 @@
+<svg width="45" height="45" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><!-- Streamline Core Line Free / hospital-sign-square | Streamline | https://www.streamlinehq.com/ | CC BY 4.0 | https://github.com/webalys-hq/streamline-vectors/tree/52d750c9ce051e51cb181b7a78932120c48541d0
+PMRO: cor #015485 e tamanho 45 px.
+https://creativecommons.org/licenses/by/4.0/ -->
+  <desc>
+    Hospital Sign Square Streamline Icon: https://streamlinehq.com
+  </desc>
+  <g>
+    <path stroke="#015485" stroke-linecap="round" stroke-linejoin="round" d="M12.5 0.5h-11c-0.552285 0 -1 0.447715 -1 1v11c0 0.5523 0.447715 1 1 1h11c0.5523 0 1 -0.4477 1 -1v-11c0 -0.552285 -0.4477 -1 -1 -1Z" stroke-width="1"></path>
+    <path stroke="#015485" stroke-linecap="round" stroke-linejoin="round" d="M5 4.5v5" stroke-width="1"></path>
+    <path stroke="#015485" stroke-linecap="round" stroke-linejoin="round" d="M9 4.5v5" stroke-width="1"></path>
+    <path stroke="#015485" stroke-linecap="round" stroke-linejoin="round" d="M5 7h4" stroke-width="1"></path>
+  </g>
+</svg>

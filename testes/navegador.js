@@ -1,55 +1,169 @@
 async function verify() {
-  const check = (ok, label) => { if (!ok) throw Error(label); };
-  const all = selector => [...document.querySelectorAll(selector)];
+  const check = (ok, label) => {
+    if (!ok) throw Error(label);
+  };
+  const all = (selector) => [...document.querySelectorAll(selector)];
   const select = (key, value) => {
     el(key).value = value;
     el(key).dispatchEvent(new Event(key === 'search' ? 'input' : 'change'));
   };
-  const decode = async selector => {
+  const decode = async (selector) => {
     const imgs = all(selector);
-    check(imgs.every(img => img.src.endsWith('.svg')), selector);
-    await Promise.all(imgs.map(img => img.decode()));
+    check(
+      imgs.every((img) => img.src.endsWith('.svg')),
+      selector,
+    );
+    await Promise.all(imgs.map((img) => img.decode()));
   };
-  check(all('article img').length === 792, '792 vetores');
-  await decode('article img');
-  const links = all('article a[download]');
-  check(new Set(links.map(a => a.download)).size === 648, 'downloads');
-  check(links.every(a => a.href === a.querySelector('img')?.src || a.href === a.previousElementSibling?.src), 'destinos');
+  const opened = new Set();
+  const downloaded = new Set();
+  const tab = (area, k, letter) =>
+    document.querySelector('#' + area + ' [data-key="' + k + '"][data-variant="' + letter + '"]');
+  const checkState = async (letter) => {
+    check(all('article img').length === 720, '72 linhas de 10 vetores');
+    await decode('article img');
+    for (const img of all('article img')) opened.add(img.src);
+    const links = all('article a[download]');
+    check(links.length === 576, 'oito famílias com downloads');
+    for (const a of links) {
+      check(a.href === a.querySelector('img').src, 'destino do download');
+      downloaded.add(a.download);
+    }
+    for (const k of keys) {
+      const column = keys.indexOf(k) + 1;
+      const counts = { A: 0, B: 0, C: 0 };
+      for (const [i, row] of all('article .icons').entries()) {
+        const file = data[i].key + '.svg';
+        const dir = k + (letter === 'B' ? '-b' : '');
+        const cell = row.children[column];
+        check(cell.querySelector('img').src.endsWith('/' + dir + '/' + file), dir + '/' + file);
+        const grade = (letter === 'B' ? data[i].gradesB : data[i].grades)[k];
+        check(cell.querySelector('.grade').classList.contains(grade), 'nota ' + k);
+        counts[grade]++;
+      }
+      const summary = document.querySelector('.summary[data-id="' + k + '"]');
+      for (const grade of Object.keys(counts)) {
+        check(
+          Number(summary.querySelector('.counts .' + grade).textContent) === counts[grade],
+          'contagem ' + k,
+        );
+      }
+    }
+  };
   check(all('#credits a[download]').length === 9, 'avisos');
+  check(
+    all('#modes [data-variant]').length === 18 && all('#scores [data-variant]').length === 18,
+    'botões',
+  );
+  await checkState('A');
   for (const b of all('#modes [data-mode]')) {
     b.click();
     await decode('#preview img');
-    check(all('#preview img').every((img, i) =>
-      img.src.endsWith(imagePath(data.find(r => r.key === quick[i]), b.dataset.mode))), b.dataset.mode);
+    check(
+      all('#preview img').every((img, i) =>
+        img.src.endsWith(
+          imagePath(
+            data.find((r) => r.key === quick[i]),
+            b.dataset.mode,
+          ),
+        ),
+      ),
+      b.dataset.mode,
+    );
   }
-  for (const [key, value, n] of [
-    ['source','svg',61], ['family','ti',61], ['level','C',3], ['level','',61],
-    ['source','redesenho',11], ['source','home',9], ['source','',72],
-    ['search','iluminacao',1], ['search','',72], ['level','A',50], ['family','fa',42],
-    ['family','sl',40], ['family','ph',34], ['family','ui',35], ['family','lu',42],
-    ['family','im',42], ['family','bl',50], ['family','ms',41], ['level','',72],
-    ['family','im',72], ['source','redesenho',11]
+  for (const [area, letter] of [
+    ['modes', 'B'],
+    ['scores', 'A'],
   ]) {
-    select(key,value);
+    for (const k of keys) {
+      const before = { ...choices };
+      tab(area, k, letter).click();
+      for (const section of ['modes', 'scores']) {
+        check(tab(section, k, letter).getAttribute('aria-pressed') === 'true', 'sincronia ' + k);
+      }
+      check(
+        keys.every((id) => id === k || choices[id] === before[id]),
+        'independência ' + k,
+      );
+      check(
+        all('#preview img').every((img, i) =>
+          img.src.endsWith(
+            imagePath(
+              data.find((r) => r.key === quick[i]),
+              k,
+              letter,
+            ),
+          ),
+        ),
+        'prévia ' + k,
+      );
+    }
+    await checkState(letter);
+  }
+  check(opened.size === 1368 && downloaded.size === 1152, 'arquivos A/B');
+  select('family', 'lu');
+  select('level', 'A');
+  tab('scores', 'lu', 'B').click();
+  check(all('article').length === data.filter((r) => r.gradesB.lu === 'A').length, 'filtro B');
+  select('level', '');
+  select('search', data[0].namesB.lu);
+  check(all('article')[0].querySelector('h3').textContent === data[0].title, 'busca B');
+  select('search', '');
+  tab('modes', 'lu', 'A').click();
+  for (const [key, value, n] of [
+    ['source', 'svg', 61],
+    ['family', 'ti', 61],
+    ['level', 'C', 3],
+    ['level', '', 61],
+    ['source', 'redesenho', 11],
+    ['source', 'home', 9],
+    ['source', '', 72],
+    ['search', 'iluminacao', 1],
+    ['search', '', 72],
+    ['level', 'A', 50],
+    ['family', 'fa', 42],
+    ['family', 'sl', 40],
+    ['family', 'ph', 34],
+    ['family', 'ui', 35],
+    ['family', 'lu', 42],
+    ['family', 'im', 42],
+    ['family', 'bl', 50],
+    ['family', 'ms', 41],
+    ['level', '', 72],
+    ['family', 'im', 72],
+    ['source', 'redesenho', 11],
+  ]) {
+    select(key, value);
     check(all('article').length === n, key + value);
   }
-  for (const size of [28,45,64,96]) {
-    select('size',size+' px');
-    check(all('.icons img').every(img => img.offsetWidth === size && getComputedStyle(img).objectFit === 'contain'), 'escala '+size);
-    check(document.documentElement.scrollWidth <= innerWidth,'largura '+size);
+  for (const size of [28, 45, 64, 96]) {
+    select('size', size + ' px');
+    check(
+      all('.icons img').every(
+        (img) => img.offsetWidth === size && getComputedStyle(img).objectFit === 'contain',
+      ),
+      'escala ' + size,
+    );
+    check(document.documentElement.scrollWidth <= innerWidth, 'largura ' + size);
   }
   all('.enlarge')[0].click();
-  check(el('zoom').open && el('zoomFamily').value === 'im','ampliação');
+  check(el('zoom').open && el('zoomFamily').value === 'im', 'ampliação');
   el('next').click();
-  check(el('zoomTitle').textContent === filtered[1].title,'próximo');
+  check(el('zoomTitle').textContent === filtered[1].title, 'próximo');
   el('prev').click();
-  check(el('zoomTitle').textContent === filtered[0].title,'anterior');
-  for (const key of [...keys, 'alt','im']) {
-    select('zoomFamily',key);
-    await decode('dialog img');
-    check(el('zoomIcon').src.endsWith(imagePath(filtered[0],key)),key);
+  check(el('zoomTitle').textContent === filtered[0].title, 'anterior');
+  for (const key of keys) {
+    select('zoomFamily', key);
+    for (const mode of ['B', 'A']) {
+      document.querySelector('[data-zoom="' + mode + '"]').click();
+      await decode('dialog img');
+      check(el('zoomIcon').src.endsWith(imagePath(filtered[0], key, mode)), key);
+      check(choices[key] === 'A', 'ampliação independente');
+    }
   }
-  check(el('zoom').scrollWidth <= el('zoom').clientWidth,'diálogo');
+  check(el('zoom').scrollWidth <= el('zoom').clientWidth, 'diálogo');
   return 'APROVADO';
 }
-verify().then(result => document.title=result).catch(e => document.title='ERRO ' + e.message);
+verify()
+  .then((result) => (document.title = result))
+  .catch((e) => (document.title = 'ERRO ' + e.message));
