@@ -1,0 +1,50 @@
+name: Publicar comparador no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validar e preparar site
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validar os SVGs e testar o comparador no Chrome
+        run: CHROME="$(command -v google-chrome)" python3 testes/verificar.py
+      - name: Separar os arquivos do site
+        run: |
+          mkdir _site
+          cp index.html estilo.css app.js catalogo.js mapeamento.csv _site/
+          cp -R icones licencas _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    name: Publicar no GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar o site validado
+        id: deployment
+        uses: actions/deploy-pages@v4

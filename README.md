@@ -1,6 +1,8 @@
 # Comparativo de ícones do portal de Rio das Ostras
 
-Ferramenta interna para comparar nove famílias em 72 serviços do Portal 2026. Funciona offline. Baixe e descompacte o projeto ou clone o repositório e abra [index.html](index.html) no navegador. Mantenha a estrutura de pastas.
+**[Abrir o comparador no GitHub Pages](https://insinfo.github.io/comparativo-icones-pmro/)**
+
+Compare nove famílias de ícones em 72 serviços do Portal 2026. Para usar offline, baixe e descompacte o projeto ou clone o repositório e abra [index.html](index.html) no navegador. Mantenha a estrutura de pastas.
 
 ## Como comparar
 
@@ -32,7 +34,13 @@ O arquivo `catalogo.js` define serviços, nomes, avaliações e créditos. Os no
 
 ## Créditos e uso
 
-Consulte [os avisos das famílias](licencas) e a seção **Fontes e licenças** antes de incorporar um ícone ao site ou compartilhar os arquivos. Este repositório é privado e destinado à avaliação interna. Os contornos selecionados de Icons Mind foram extraídos da fonte do Portal2018. O arquivo TTF completo não faz parte do projeto. Confirme a autorização antes de publicar esses desenhos.
+Consulte [os avisos das famílias](licencas) e a seção **Fontes e licenças** antes de reutilizar um ícone. Cada família conserva sua licença. As prévias do Icons Mind usam contornos selecionados da fonte do Portal2018. O arquivo TTF completo não faz parte do projeto.
+
+## Publicação no GitHub Pages
+
+A cada envio para a branch `main`, o [fluxo de publicação](https://github.com/insinfo/comparativo-icones-pmro/actions/workflows/pages.yml) valida os SVGs e testa o comparador no Chrome. Se os testes passarem, publica os arquivos da aplicação, o CSV e as pastas `icones` e `licencas`.
+
+Para republicar a versão atual, abra o fluxo, escolha **Run workflow** e selecione `main`. A origem configurada em **Settings → Pages** é **GitHub Actions**.
 
 ## Verificação
 
