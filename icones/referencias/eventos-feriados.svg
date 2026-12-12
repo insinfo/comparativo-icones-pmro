@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="#015485" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+<!-- Redesenho vetorial para comparação. Referência municipal: eventos-feriados.png -->
+<rect x="9" y="2" width="8" height="9" rx="1.5"/><rect x="33" y="2" width="8" height="9" rx="1.5"/>
+<path d="M9 7H4Q1 7 1 10v35q0 3 3 3h42q3 0 3-3V10q0-3-3-3h-5M17 7h16"/>
+<rect x="5" y="18" width="10" height="6" rx=".8"/><rect x="20" y="18" width="10" height="6" rx=".8"/><rect x="35" y="18" width="10" height="6" rx=".8"/>
+<rect x="5" y="34" width="10" height="6" rx=".8"/><rect x="20" y="34" width="10" height="6" rx=".8"/><path d="m39 30 2.1 4.3 4.8.7-3.5 3.4.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.5-3.4 4.8-.7Z"/>
+</svg>

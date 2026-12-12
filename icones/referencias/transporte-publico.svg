@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="#015485" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<!-- Redesenho vetorial para comparação. Referência municipal: transporte-publico.png -->
+<rect x="7" y="5" width="30" height="36" rx="2"/><rect x="16" y="8" width="12" height="2.5" rx="1"/>
+<path d="M7 13h30M22 13v14M7 25q15 3 30 0M7 38h30M10 41v3h5v-3m14 0v3h5v-3M7 9H4v2m33-2h3v2"/>
+<rect x="1" y="11" width="4" height="7" rx="1"/><rect x="39" y="11" width="4" height="7" rx="1"/>
+<circle cx="12" cy="32" r="2.7"/><circle cx="32" cy="32" r="2.7"/><rect x="18" y="31" width="8" height="2" rx=".7"/><path d="M18 36h8"/>
+<rect x="40" y="21" width="9" height="10" rx="1"/><path d="M43.5 31v10m2-10v10M41 41h7v3h-7Z"/>
+</svg>

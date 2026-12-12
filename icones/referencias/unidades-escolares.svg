@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="#015485" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round">
+<!-- Redesenho vetorial para comparação. Referência municipal: unidades-escolares.png -->
+<path d="M2 48V20h46v28ZM2 20l3-6h40l3 6M17 14V9m16 5V9M6 5.5 14 2h26a3.5 3.5 0 0 1 0 7H14ZM14 2v7m24-7v7"/>
+<path d="M8 32v-4a3.5 3.5 0 0 1 7 0v4ZM21.5 32v-4a3.5 3.5 0 0 1 7 0v4ZM35 32v-4a3.5 3.5 0 0 1 7 0v4ZM8 48v-7a3.5 3.5 0 0 1 7 0v7m6.5 0v-7a3.5 3.5 0 0 1 7 0v7m6.5 0v-7a3.5 3.5 0 0 1 7 0v7"/>
+</svg>

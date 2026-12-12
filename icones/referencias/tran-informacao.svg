@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="#015485" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<!-- Redesenho vetorial para comparação. Referência municipal: tran-informacao.png -->
+<path d="M22 32H1V1h48v20M28 21V5H5v23l8-2v-4a6 6 0 0 1-2-4v-3a5 5 0 0 1 10 0v3a6 6 0 0 1-2 4v4l4 1M13 22l2 1M31 12h14M31 16h14M31 20h14"/>
+<circle cx="37" cy="37" r="11.5"/><path d="M37 30h.1M35 34h2v8m-2 0h4"/>
+</svg>

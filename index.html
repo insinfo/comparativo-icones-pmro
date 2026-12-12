@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ícones do portal · Nove famílias · Rio das Ostras</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script defer src="catalogo.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <nav>
+          <a href="#catalog">Comparar</a><a href="mapeamento.csv" download>Baixar CSV</a
+          ><a href="#legal">Fontes e licenças</a>
+        </nav>
+        <small>Rio das Ostras &nbsp; / &nbsp; Portal 2026</small>
+        <h1>Ícones do portal municipal</h1>
+        <p>Nove famílias para 72 serviços · 72 referências em SVG, incluindo 11 redesenhos</p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="bar">
+          <h2>Acesso rápido · Cidadão</h2>
+          <div class="modes" id="modes" aria-label="Família da prévia" role="group"></div>
+        </div>
+        <div id="preview"></div>
+        <p class="note" id="previewNote" aria-live="polite"></p>
+      </section>
+      <section id="catalog">
+        <div class="bar">
+          <h2>Comparação por serviço</h2>
+          <div class="counts">
+            <span class="A">Próximo</span><span class="B">Por conceito</span><span class="C">Revisar</span>
+          </div>
+        </div>
+        <p class="note">
+          Selecione uma família abaixo para destacá-la nos 72 serviços. “Próximo” preserva a figura
+          principal, “Por conceito” usa outra associação e “Revisar” indica risco de confusão ou perda de
+          uma sigla.
+        </p>
+        <div id="scores"></div>
+        <div class="tools">
+          <input
+            id="search"
+            type="search"
+            placeholder="Buscar serviço, arquivo ou ícone…"
+            aria-label="Buscar por serviço, arquivo ou ícone"
+          />
+          <select id="source" aria-label="Origem">
+            <option value="">Todas as referências</option>
+            <option value="svg">SVGs originais (61)</option>
+            <option value="redesenho">Redesenhos em SVG (11)</option>
+            <option value="home">Acesso rápido (9)</option>
+          </select>
+          <select id="family" aria-label="Família para avaliar">
+            <option value="">Qualquer família</option>
+          </select>
+          <select id="level" aria-label="Semelhança">
+            <option value="">Todos os níveis</option>
+            <option value="A">Próximo</option>
+            <option value="B">Por conceito</option>
+            <option value="C">Revisar</option>
+          </select>
+          <select id="size" aria-label="Tamanho dos ícones">
+            <option>28 px</option>
+            <option selected>45 px</option>
+            <option>64 px</option>
+            <option>96 px</option>
+          </select>
+        </div>
+        <p id="status" aria-live="polite"></p>
+        <div id="cards"></div>
+      </section>
+      <footer id="legal">
+        <h2>Fontes e licenças</h2>
+        <p>
+          Referências da prefeitura para avaliação interna. As sugestões usam azul #015485 e tamanho inicial
+          de 45 px. As 11 referências identificadas como redesenho são aproximações em SVG dos PNGs do tema.
+          O Tabler foi ajustado para traço 1,5. O Lucide usa traço 2. As prévias do Icons Mind usam
+          contornos vetoriais extraídos da fonte do Portal2018. O código exibido corresponde a essa fonte. A
+          seleção compara os 72 arquivos de referência do novo portal e pode diferir da seleção histórica da
+          pmro.ttf.
+        </p>
+        <div id="credits"></div>
+        <p class="foot">
+          Ao incorporar os ícones ao portal, mantenha as licenças e os créditos correspondentes. Para Font
+          Awesome e Streamline, indique autor, fonte,
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> e alterações. Inclua o link
+          para <a href="https://www.streamlinehq.com/">Streamline</a>. Os arquivos do Unicons são para
+          avaliação e uso no projeto conforme a licença própria do IconScout.
+        </p>
+        <p>
+          Os componentes
+          <a
+            href="https://github.com/vitorleonel/blendicons/tree/2ceef6a3fe6497a43a724ded19d86dc128a5d09a/icons/regular"
+            >BlendIcons Regular</a
+          >
+          vêm da coleção gratuita de <a href="https://blendicons.com/">BlendIcons</a>. Preserve os créditos
+          no portal e consulte os <a href="https://blendicons.com/faq">termos de atribuição</a>. Para Icons
+          Mind, verifique a licença do projeto antes de publicar.
+        </p>
+        <a href="#">Voltar ao início</a>
+      </footer>
+    </main>
+    <dialog id="zoom" aria-labelledby="zoomTitle">
+      <form method="dialog" class="row">
+        <h2 id="zoomTitle"></h2>
+        <button class="close" aria-label="Fechar ampliação" autofocus>×</button>
+      </form>
+      <div class="pair">
+        <figure>
+          <figcaption id="reference"></figcaption>
+          <img id="zoomOriginal" alt="" />
+        </figure>
+        <figure>
+          <select id="zoomFamily" aria-label="Família para comparar"></select>
+          <img id="zoomIcon" alt="" />
+        </figure>
+      </div>
+      <p id="zoomNote" aria-live="polite"></p>
+      <div class="row">
+        <button id="prev">← Anterior</button>
+        <span id="position"></span>
+        <button id="next">Próximo →</button>
+      </div>
+    </dialog>
+  </body>
+</html>

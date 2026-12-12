@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none" stroke="#015485" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Redesenho vetorial para comparação. Referência municipal: plantao-farmacia.png -->
+<path d="M5 8V1h40v7l2 8H3l2-8h13m14 0h13M6 16v28m4-28v28m30-28v28m4-28v28M1 44h48v5H1Z"/>
+<g transform="rotate(-23 25 8.5)"><rect x="17" y="5.5" width="16" height="6" rx="3"/><path d="M25 5.5v6"/></g>
+<circle cx="25" cy="30" r="8.5"/><path d="M23 25h4v3h3v4h-3v3h-4v-3h-3v-4h3Z"/>
+</svg>

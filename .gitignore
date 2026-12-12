@@ -1,0 +1,9 @@
+Thumbs.db
+.DS_Store
+desktop.ini
+__pycache__/
+*.ttf
+*.woff*
+*.zip
+.env*
+node_modules/
