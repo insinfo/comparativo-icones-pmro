@@ -1271,6 +1271,31 @@ article details p {
   font-size: 13px;
   text-align: center;
 }
+.png-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.png-slot img {
+  display: block;
+}
+.png-slot img.remote {
+  filter: brightness(0) saturate(100%) invert(24%) sepia(87%) saturate(1228%) hue-rotate(172deg)
+    brightness(91%) contrast(101%);
+}
+.png-slot > a {
+  max-width: 100%;
+}
+.png-slot.large > a {
+  width: 100%;
+}
+.png-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .png-slot.quick,
 .png-slot.large {
   flex-direction: column;
@@ -1285,11 +1310,27 @@ article details p {
 .png-slot.line {
   justify-content: flex-start;
   text-align: left;
-  border-left: 3px solid #238198;
   gap: 12px;
+  flex-wrap: nowrap;
+  border: 1px solid var(--edge);
 }
-.png-slot.line .png-actions {
-  margin-left: auto;
+.png-slot.line.pick {
+  border-color: #238198;
+  background: #e5f4fb;
+}
+.png-slot.line > a {
+  flex: none;
+  max-width: 48%;
+}
+@media (max-width: 940px) {
+  .png-slot.line {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+  .png-slot.line > a {
+    max-width: 100%;
+  }
 }
 .png-slot a {
   color: #005485;
@@ -1381,7 +1422,18 @@ article details p {
     padding: 6px;
     gap: 5px;
   }
-  .png-slot.line .png-actions {
-    margin-left: 0;
+  .png-row {
+    grid-template-columns: 1fr;
+  }
+  .png-slot.line {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+  }
+  .png-slot.line > a {
+    max-width: 42%;
+  }
+  .png-slot.quick strong {
+    font-size: 10px;
   }
 }

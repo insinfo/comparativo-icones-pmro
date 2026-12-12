@@ -20,9 +20,9 @@ async function verify() {
   const tab = (area, k, letter) =>
     document.querySelector('#' + area + ' [data-key="' + k + '"][data-variant="' + letter + '"]');
   const checkState = async (letter) => {
-    check(all('article img').length === 720, '72 linhas de 10 vetores');
-    await decode('article img');
-    for (const img of all('article img')) opened.add(img.src);
+    check(all('article .icons img').length === 720, '72 linhas de 10 vetores');
+    await decode('article .icons img');
+    for (const img of all('article .icons img')) opened.add(img.src);
     const links = all('article a[download]');
     check(links.length === 576, 'oito famílias com downloads');
     for (const a of links) {
@@ -172,7 +172,35 @@ async function verify() {
       tab(where, k, letter).click();
       check(el('family').value === k && el('level').disabled, 'coleção ' + k);
       check(all('#preview .png-slot').length === 9, 'atalhos PNG');
-      check(all('#cards .png-slot').length === 9, 'comparação PNG');
+      check(all('#cards .png-slot').length === 27, 'três famílias por serviço');
+      const thumbs = all('#preview img.remote');
+      check(
+        thumbs.length === 9 &&
+          thumbs.every((img, i) => {
+            const slug = flaticonLinks[quick[i]][k][letter === 'A' ? 0 : 1];
+            const id = slug.split('_')[1];
+            return (
+              img.src ===
+                'https://cdn-icons-png.flaticon.com/128/' +
+                  Math.floor(Number(id) / 1000) +
+                  '/' +
+                  id +
+                  '.png' &&
+              img.closest('a').href === official(slug) &&
+              img.loading === 'eager'
+            );
+          }),
+        'miniaturas visíveis em ' + k + letter,
+      );
+      const rows = all('#cards .png-slot.pick img.remote');
+      check(
+        rows.length === 9 &&
+          rows.every(
+            (img, i) =>
+              img.src === previewURL(flaticonLinks[filtered[i].key][k][letter === 'A' ? 0 : 1], 128),
+          ),
+        'alternativa por serviço',
+      );
       check(
         all('.png-slot a').every((a) => a.hostname === 'www.flaticon.com' && !a.hasAttribute('download')),
         'link externo',
@@ -194,20 +222,33 @@ async function verify() {
   for (const r of data)
     for (const k of externalKeys) {
       const pair = flaticonLinks[r.key][k];
-      check(pair.length === 2 && pair.every((t) => !t || /^[a-z0-9-]+_\d+$/.test(t)), r.key + ' ' + k);
+      check(
+        pair.length === 2 && pair[0] !== pair[1] && pair.every((t) => /^[a-z0-9-]+_\d+$/.test(t)),
+        r.key + ' ' + k,
+      );
     }
   const file = slot(filtered[0], 'ds', 'A');
   const mock = await new Promise((done) => document.createElement('canvas').toBlob(done, 'image/png'));
   await useLocalPNG(file, mock);
-  check(all('.png-preview').length === 2, 'prévia local nas duas áreas');
+  check(all('.png-preview.local').length === 2, 'prévia local nas duas áreas');
   all('.enlarge')[0].click();
   check(el('zoomIcon').hidden && el('zoomFamily').value === 'ds', 'ampliação PNG');
   await el('zoomLocal').querySelector('img').decode();
   document.querySelector('[data-zoom="B"]').click();
-  check(!el('zoomLocal').querySelector('img'), 'PNGs independentes');
+  check(
+    el('zoomLocal').querySelector('img.remote').src ===
+      previewURL(flaticonLinks[filtered[0].key].ds[1], 512),
+    'prévia ampliada B',
+  );
   document.querySelector('[data-zoom="A"]').click();
   el('zoomLocal').querySelector('[data-remove]').click();
-  check(!localPNGs.size && all('.png-preview').length === 0, 'remover PNG');
+  check(!localPNGs.size && all('.png-preview.local').length === 0, 'remover PNG');
+  const restored = el('zoomLocal').querySelector('img.remote');
+  check(restored.src === previewURL(flaticonLinks[filtered[0].key].ds[0], 512), 'restaurar miniatura');
+  restored.dispatchEvent(new Event('error'));
+  check(restored.src === previewURL(flaticonLinks[filtered[0].key].ds[0], 256), 'resolução alternativa');
+  restored.dispatchEvent(new Event('error'));
+  check(el('zoomLocal').textContent.includes('Prévia indisponível'), 'falha de conexão');
   el('zoom').close();
   let rejected = false;
   try {
@@ -216,10 +257,12 @@ async function verify() {
     rejected = true;
   }
   check(rejected, 'rejeitar conteúdo inválido');
-  check(!all('img[src*="flaticon"]').length, 'nenhuma imagem externa');
   check(document.documentElement.scrollWidth <= innerWidth, 'largura com Flaticon');
   select('family', 'lu');
-  check(!el('level').disabled && !el('zoom').open && !all('main .png-slot').length, 'voltar aos vetores');
+  check(
+    !el('level').disabled && !el('zoom').open && !all('#preview .png-slot, #cards .png-slot.pick').length,
+    'voltar aos vetores',
+  );
 
   return 'APROVADO';
 }

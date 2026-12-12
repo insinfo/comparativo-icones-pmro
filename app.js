@@ -15,7 +15,10 @@ const norm = (s) =>
 
 // A escolha de cada família vale tanto para o acesso rápido quanto para a lista.
 const choices = Object.fromEntries([...keys, ...externalKeys].map((k) => [k, 'A']));
-let currentMode = 'bl';
+const params = new URLSearchParams(location.search);
+const initialFamily = params.get('familia');
+let currentMode = Object.hasOwn(choices, initialFamily) ? initialFamily : 'bl';
+if (params.get('opcao') === 'B') choices[currentMode] = 'B';
 let filtered = data;
 let index = 0;
 
@@ -124,7 +127,7 @@ function preview(k) {
     ? collections[k].name +
       ' · Alternativa ' +
       choices[k] +
-      ' · Consulte o exemplo no Flaticon e escolha um PNG para ver a prévia nesta aba. Os links “Abrir coleção” indicam que não há exemplo específico.'
+      ' · Clique no ícone para ver a página do autor no Flaticon.'
     : k === 'old'
       ? 'Referências do novo portal, incluindo os redesenhos em SVG.'
       : `${meta[k][0]} · Alternativa ${choices[k]} · ${
@@ -209,7 +212,7 @@ function card(r, i, selected) {
       </div>
       ${keys.map((k) => entry(r, k, selected)).join('')}
     </div>
-    ${collections[selected] ? renderExternalChoice(r, selected, choices[selected], 'line') : ''}
+    <div class="png-row">${externalKeys.map((k) => renderExternalChoice(r, k, choices[k], 'line')).join('')}</div>
     <details>
       <summary>Notas da comparação</summary>
       <p><strong>Seleção A</strong> · ${r.review}</p>
@@ -242,7 +245,7 @@ function draw() {
     const terms = norm(
       [
         r.title,
-        ...(collections[family] ? [externalOption(r, family, choices[family]).name] : []),
+        ...externalKeys.map((k) => externalOption(r, k, choices[k]).name),
         r.ref,
         r.key + '.svg',
         option(r, 'im').code,
@@ -257,7 +260,7 @@ function draw() {
       ? collections[family].name +
         ' · Opção ' +
         choices[family] +
-        ' · Links externos e PNGs locais. <a href="#flaticon">Ver termos e créditos</a>.'
+        ' · Prévias em PNG do Flaticon. <a href="#flaticon">Ver termos e créditos</a>.'
       : filtered.length
         ? 'Use Ampliar para ver os detalhes. Os nomes sublinhados baixam o SVG. Icons Mind é uma prévia. Consulte os <a href="#legal">créditos de uso</a>.'
         : 'Ajuste os filtros ou limpe a busca.';
@@ -281,7 +284,8 @@ function showPair() {
   if (external) el('zoomIcon').removeAttribute('src');
   else el('zoomIcon').src = url;
   el('zoomNote').textContent = external
-    ? collections[family].name + ' · PNG local · A prévia fica nesta aba.'
+    ? collections[family].name +
+      (localPNGs.has(slot(r, family, zoomChoice)) ? ' · PNG local nesta aba' : ' · Flaticon')
     : family === 'bl'
       ? words(name)
       : name;
@@ -327,6 +331,7 @@ for (const id of ['source', 'family', 'level']) el(id).onchange = draw;
 init();
 setUpExternal();
 bindLocalPNG();
+if (initialFamily === currentMode) el('family').value = currentMode;
 el('family').onchange = () => {
   const k = el('family').value;
   if (collections[k] || collections[currentMode]) preview(k || 'old');

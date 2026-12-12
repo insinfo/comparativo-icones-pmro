@@ -24,7 +24,7 @@ const collections = {
   },
 };
 
-// Cada par contém páginas de referência A e B. Quando não há exemplo, mostramos o catálogo do autor.
+// Identificadores das páginas e miniaturas do Flaticon, em ordem A e B.
 const flaticonLinks = {
   'andamento-processo': {
     dr: ['search_1323027', 'checklist_1810648'],
@@ -43,12 +43,12 @@ const flaticonLinks = {
   },
   campo: {
     dr: ['football_1231248', 'ball_833026'],
-    nh: ['sports_635317', null],
+    nh: ['sports_635317', 'goal_1813864'],
     ds: ['soccer-field_928378', 'ball_209626'],
   },
   'centro-esportivo': {
     dr: ['ball_833026', 'football_1231248'],
-    nh: ['sports_635317', null],
+    nh: ['sports_635317', 'swimming-pool_887351'],
     ds: ['ball_209626', 'team_232742'],
   },
   'classificacao-informacao': {
@@ -143,12 +143,12 @@ const flaticonLinks = {
   },
   esf: {
     dr: ['health-care_437920', 'hospital-sign_883388'],
-    nh: ['house_2590405', null],
+    nh: ['stay-at-home_3035058', 'nurse_635329'],
     ds: ['doctor_6757462', 'medical-team_5038402'],
   },
   estadio: {
     dr: ['football_1231248', 'ball_833026'],
-    nh: ['sports_635317', null],
+    nh: ['sports_635317', 'headquarters_2090326'],
     ds: ['ball_209626', 'soccer-field_928378'],
   },
   'estrutura-organizacional': {
@@ -263,7 +263,7 @@ const flaticonLinks = {
   },
   'parque-cidade': {
     dr: ['tree_1648621', 'forest_301360'],
-    nh: ['sports_635317', null],
+    nh: ['photo_814653', 'sports_635317'],
     ds: ['park_833187', 'forest_710783'],
   },
   'perguntas-respostas': {
@@ -283,7 +283,7 @@ const flaticonLinks = {
   },
   radar: {
     dr: ['search_1375160', 'search_1431247'],
-    nh: ['tracking_814985', null],
+    nh: ['tracking_814985', 'rent-a-car_887323'],
     ds: ['speedometer_543673', 'chronometer_193846'],
   },
   'receitas-publicas': {
@@ -333,12 +333,12 @@ const flaticonLinks = {
   },
   'agua-esgoto': {
     dr: ['water-drop_418960', 'water-drop_3105761'],
-    nh: [null, null],
+    nh: ['hand-washing_3035035', 'hand-washing_3035006'],
     ds: ['drop_11172917', 'waves_4545833'],
   },
   'iluminacao-publica': {
     dr: ['light-bulb_4151141', 'lighting_1456733'],
-    nh: ['idea_635307', null],
+    nh: ['idea_635307', 'lamp_814645'],
     ds: ['light-bulb_162700', 'bulb_420107'],
   },
   'habitacao-iptu': {
@@ -353,17 +353,17 @@ const flaticonLinks = {
   },
   'eventos-feriados': {
     dr: ['calendar_1375361', 'calendar_8356914'],
-    nh: ['flyer_741964', 'message_814638'],
+    nh: ['calendar_635315', 'flyer_741964'],
     ds: ['alarm_1744567', 'chronometer_193846'],
   },
   'plantao-farmacia': {
     dr: ['pills_898676', 'hospital-sign_883388'],
-    nh: [null, null],
+    nh: ['pills_887931', 'hand-washing_3035026'],
     ds: ['pills-bottle_392615', 'medicine_4706789'],
   },
   'transporte-publico': {
     dr: ['bus_1042317', 'bus_1061237'],
-    nh: ['rent-a-car_887323', 'car-services_7050491'],
+    nh: ['school-bus_635312', 'rent-a-car_887323'],
     ds: ['bus_1349258', 'double-decker-bus_523617'],
   },
   'matricula-escolar': {
@@ -373,12 +373,12 @@ const flaticonLinks = {
   },
   'unidades-escolares': {
     dr: ['school_183401', 'classroom_4710692'],
-    nh: ['study_1100585', 'school-material_635306'],
+    nh: ['school_635302', 'study_1100585'],
     ds: ['visual-learning_13441832', 'school-material_3039252'],
   },
   'unidades-saude': {
     dr: ['hospital_172243', 'hospital_734847'],
-    nh: ['headquarters_2090326', null],
+    nh: ['stay-at-home_3035058', 'nurse_635329'],
     ds: ['medical-team_5038402', 'building_561351'],
   },
   'tran-informacao': {
@@ -393,33 +393,60 @@ const localPNGs = new Map();
 const slot = (r, k, v) => [r.key, k, v].join('/');
 const official = (slug) => 'https://www.flaticon.com/free-icon/' + slug;
 const familyURL = (k) => 'https://www.flaticon.com/authors/' + collections[k].page;
-const openLink = (url, text) => `<a target="_blank" rel="noopener noreferrer" href="${url}">${text} ↗</a>`;
+const openLink = (url, text, arrow = true) =>
+  `<a target="_blank" rel="noopener noreferrer" href="${url}">${text}${arrow ? ' ↗' : ''}</a>`;
+
+function previewURL(slug, size) {
+  const id = slug.split('_')[1];
+  return `https://cdn-icons-png.flaticon.com/${size}/${id.slice(0, -3)}/${id}.png`;
+}
 
 function externalOption(r, k, v) {
   const slug = flaticonLinks[r.key][k][v === 'A' ? 0 : 1];
-  const url = slug ? official(slug) : familyURL(k);
-  const name = slug ? slug.split('_')[0].replaceAll('-', ' ') : 'Abrir coleção';
-  return { name, url, slug, local: localPNGs.get(slot(r, k, v)) };
+  const name = slug.split('_')[0].replaceAll('-', ' ');
+  return { name, url: official(slug), slug, local: localPNGs.get(slot(r, k, v)) };
 }
 
 function renderExternalChoice(r, k, v, context) {
-  const { name, url, local } = externalOption(r, k, v);
+  const { name, url, slug, local } = externalOption(r, k, v);
   const label = collections[k].name + ' · ' + v + ' · ' + r.title;
   const file = slot(r, k, v);
-  const picture = local ? `<img class="png-preview" alt="PNG local" src="${local}">` : '';
-  return `<div class="png-slot ${context}">
-    ${context === 'line' ? '<b>' + collections[k].name + ' · ' + v + '</b>' : ''}
-    ${picture}
-    ${context === 'quick' ? '<strong>' + r.title + '</strong>' : ''}
-    ${openLink(url, name)}
-    <div class="png-actions">
+  const large = context === 'large';
+  const src = local || previewURL(slug, large ? 512 : 128);
+  const picture = `<img class="png-preview ${local ? 'local' : 'remote'}" alt="${local ? 'PNG local' : name} · ${label}" src="${src}" referrerpolicy="no-referrer" loading="${context === 'line' ? 'lazy' : 'eager'}">`;
+  const active = context === 'line' && el('family').value === k;
+  return `<div class="png-slot ${context}${active ? ' pick' : ''}" data-collection="${k}">
+    ${local ? picture : openLink(url, picture, false)}
+    <div class="png-text">
+      ${context === 'line' ? '<b>' + collections[k].name + ' · ' + v + '</b>' : ''}
+      ${context === 'quick' ? '<strong>' + r.title + '</strong>' : ''}
+      ${openLink(url, name)}
+      ${local ? '<small>PNG local</small>' : ''}
+    </div>
+    ${
+      large
+        ? `<div class="png-actions">
       <button data-file="${file}" aria-label="Escolher PNG para ${label}">${local ? 'Trocar PNG' : 'Usar PNG local'}</button>
       ${local ? '<button data-remove="' + file + '" aria-label="Remover PNG de ' + label + '">×</button>' : ''}
-    </div>
+    </div>`
+        : ''
+    }
   </div>`;
 }
 
+function handlePreviewError(event) {
+  const img = event.target;
+  if (!img.matches?.('.png-preview.remote')) return;
+  if (!img.dataset.retried) {
+    img.dataset.retried = 'true';
+    img.src = img.src.replace(/\/(128|512)\//, '/256/');
+    return;
+  }
+  img.parentElement.textContent = 'Prévia indisponível · Ver no Flaticon ↗';
+}
+
 function setUpExternal() {
+  document.addEventListener('error', handlePreviewError, true);
   for (const k of externalKeys) {
     const { name, author, example, title } = collections[k];
     el('zoomFamily').add(new Option(name + ' · PNG', k));
@@ -471,9 +498,8 @@ function refreshPNG(file) {
   const [key, k, v] = file.split('/');
   const r = data.find((row) => row.key === key);
   if (currentMode === k && choices[k] === v) preview(k);
-  const row = el('cards').querySelector('[data-ref="' + key + '"] .png-slot');
-  if (row && el('family').value === k && choices[k] === v)
-    row.outerHTML = renderExternalChoice(r, k, v, 'line');
+  const row = el('cards').querySelector('[data-ref="' + key + '"] .png-slot[data-collection="' + k + '"]');
+  if (row && choices[k] === v) row.outerHTML = renderExternalChoice(r, k, v, 'line');
   if (el('zoom').open) showPair();
 }
 

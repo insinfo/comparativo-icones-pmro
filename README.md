@@ -2,7 +2,7 @@
 
 **[Abrir o comparador no GitHub Pages](https://insinfo.github.io/comparativo-icones-pmro/)**
 
-Compare 12 famílias em 72 serviços do Portal 2026. Nove famílias usam SVGs locais e três do Flaticon permitem consultar exemplos externos e visualizar PNGs escolhidos no navegador. Para usar offline, baixe e descompacte o projeto ou clone o repositório e abra [index.html](index.html) no navegador. Mantenha a estrutura de pastas.
+Compare 12 famílias em 72 serviços do Portal 2026. Nove famílias usam SVGs locais e três exibem automaticamente miniaturas em PNG do Flaticon. As miniaturas precisam de internet. Para consultar os vetores offline, baixe e descompacte o projeto ou clone o repositório e abra [index.html](index.html) no navegador. Mantenha a estrutura de pastas.
 
 ## Como comparar
 
@@ -32,11 +32,11 @@ Nas nove famílias vetoriais, cada serviço tem 19 SVGs em [icones](icones), inc
 
 O arquivo `catalogo.js` define serviços, nomes, avaliações e créditos. Os nomes dos SVGs correspondem ao campo `key` de cada serviço. A coluna de origem do CSV identifica o arquivo que serviu de referência, inclusive quando era PNG.
 
-## Flaticon e PNGs locais
+## Prévias do Flaticon
 
-Selecione **Detailed Rounded Lineal**, **Nhor Phai Lineal** ou **Detailed Straight Lineal** em qualquer seção. Os links levam às páginas dos exemplos sugeridos ou à coleção quando não há um exemplo específico. Alguns serviços compartilham a mesma referência. O CSV inclui os links A e B.
+Selecione [Detailed Rounded Lineal](https://insinfo.github.io/comparativo-icones-pmro/?familia=dr&opcao=B), [Nhor Phai Lineal](https://insinfo.github.io/comparativo-icones-pmro/?familia=nh) ou [Detailed Straight Lineal](https://insinfo.github.io/comparativo-icones-pmro/?familia=ds) em qualquer seção. O acesso rápido mostra os nove ícones da alternativa selecionada. Cada serviço exibe as três famílias lado a lado. A página carrega as prévias diretamente do Flaticon, sem incluir os PNGs no repositório. Clique em uma imagem para abrir a página do ícone. Alguns serviços compartilham a mesma referência. O CSV inclui os links A e B.
 
-Use **Usar PNG local** para conferir um arquivo no navegador. Cada serviço, família e alternativa tem sua própria prévia. O arquivo permanece na memória da aba, sem envio ao servidor. Ao recarregar a página, as prévias locais são descartadas. As classificações visuais abrangem apenas as famílias em SVG.
+Em **Ampliar**, clique em **Usar PNG local** para conferir um arquivo no navegador. Cada serviço, família e alternativa tem sua própria prévia. O arquivo permanece na memória da aba, sem envio ao servidor. Ao recarregar a página, as prévias locais são descartadas. As classificações visuais abrangem apenas as famílias em SVG.
 
 No plano gratuito do Flaticon, inclua no rodapé os créditos dos autores e os links de atribuição ao usar os ícones no site. Não redistribua os arquivos originais e editáveis. Os SVGs dessas três coleções não estão disponíveis para download gratuito. Consulte [uso em sites](https://support.flaticon.com/articles/en_US/Knowledge/Blogs-and-websites-FI), [planos](https://www.flaticon.com/pricing) e [termos](https://www.flaticon.com/legal/).
 
