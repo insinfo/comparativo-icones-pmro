@@ -19,7 +19,7 @@ const meta = {
     "BlendIcons",
     "Regular · Free",
     "BlendIcons",
-    "Créditos e termos",
+    "Crédito opcional",
     "https://blendicons.com/",
     "https://blendicons.com/faq"
   ],

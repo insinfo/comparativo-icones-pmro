@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ícones do portal · Nove famílias · Rio das Ostras</title>
+    <title>Ícones do portal · 12 famílias · Rio das Ostras</title>
     <link rel="stylesheet" href="estilo.css" />
     <script defer src="catalogo.js"></script>
+    <script defer src="flaticon.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -17,7 +18,7 @@
         </nav>
         <small>Rio das Ostras &nbsp; / &nbsp; Portal 2026</small>
         <h1>Ícones do portal municipal</h1>
-        <p>72 serviços · 9 famílias · 2 alternativas por família</p>
+        <p>72 serviços · 9 famílias em SVG · 3 famílias do Flaticon com prévia local em PNG</p>
       </div>
     </header>
     <main>
@@ -27,6 +28,7 @@
           <span class="instruction">Escolha A ou B em cada família para atualizar as duas seções.</span>
         </div>
         <div class="modes" id="modes" aria-label="Família da prévia" role="group"></div>
+        <div id="externalModes" class="external-set" role="group" aria-label="Famílias do Flaticon"></div>
         <div id="preview"></div>
         <p class="note" id="previewNote" aria-live="polite"></p>
       </section>
@@ -43,6 +45,17 @@
           risco de confusão ou perda de uma sigla.
         </p>
         <div id="scores"></div>
+        <div
+          id="externalScores"
+          class="external-set"
+          role="group"
+          aria-label="Comparar famílias do Flaticon"
+        ></div>
+        <p id="externalInfo" class="note" hidden>
+          As opções A e B do Flaticon aceitam PNGs locais. Use os links para consultar os desenhos no
+          Flaticon. Os arquivos ficam nesta aba até recarregar a página. A avaliação de semelhança abrange
+          as nove famílias em SVG.
+        </p>
         <div class="tools">
           <input
             id="search"
@@ -77,6 +90,43 @@
       </section>
       <footer id="legal">
         <h2>Fontes e licenças</h2>
+        <section class="recommend">
+          <h3>Recomendação para o portal</h3>
+          <p>
+            Recomendamos <a href="https://lucide.dev/license">Lucide</a> ou
+            <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons</a> para o
+            plugin. As duas famílias oferecem SVGs gratuitos que mantêm a nitidez em qualquer tamanho.
+            Preserve os avisos de licença e autoria.
+          </p>
+        </section>
+        <section id="flaticon">
+          <h3>Flaticon · Plano gratuito</h3>
+          <p>
+            As três famílias abaixo oferecem opções gratuitas em PNG. Os links abrem as páginas oficiais dos
+            autores e dos exemplos.
+          </p>
+          <div id="flaticonCredits"></div>
+          <ul>
+            <li>
+              <strong>Créditos obrigatórios.</strong> Ao usar PNGs gratuitos no site, inclua no rodapé os
+              créditos dos respectivos autores e os links de atribuição fornecidos pelo Flaticon.
+            </li>
+            <li>
+              <strong>Redistribuição proibida.</strong> Não redistribua os arquivos originais e editáveis.
+            </li>
+            <li>
+              <strong>SVG indisponível no plano gratuito.</strong> O Flaticon não autoriza o download
+              gratuito de SVGs dessas três coleções.
+            </li>
+          </ul>
+          <p>
+            <a href="https://support.flaticon.com/articles/en_US/Knowledge/Blogs-and-websites-FI"
+              >Uso em sites e blogs</a
+            >
+            · <a href="https://www.flaticon.com/pricing">Formatos por plano</a> ·
+            <a href="https://www.flaticon.com/legal/">Termos do Flaticon</a>
+          </p>
+        </section>
         <p>
           Referências da prefeitura para avaliação interna. As sugestões usam azul #015485 e tamanho inicial
           de 45 px. As 11 referências identificadas como redesenho são aproximações em SVG dos PNGs do tema.
@@ -99,9 +149,11 @@
             href="https://github.com/vitorleonel/blendicons/tree/2ceef6a3fe6497a43a724ded19d86dc128a5d09a/icons/regular"
             >BlendIcons Regular</a
           >
-          vêm da coleção gratuita de <a href="https://blendicons.com/">BlendIcons</a>. Preserve os créditos
-          no portal e consulte os <a href="https://blendicons.com/faq">termos de atribuição</a>. Para Icons
-          Mind, verifique a licença do projeto antes de publicar.
+          vêm da coleção gratuita de <a href="https://blendicons.com/">BlendIcons</a>.
+          <strong>O crédito ao BlendIcons é opcional</strong>, inclusive no rodapé do site da Prefeitura.
+          Consulte a <a href="https://blendicons.com/faq">FAQ</a> e a
+          <a href="https://blendicons.com/page/licence">licença do BlendIcons</a>. Para Icons Mind,
+          verifique a licença do projeto antes de publicar.
         </p>
         <a href="#">Voltar ao início</a>
       </footer>
@@ -125,6 +177,7 @@
             </div>
           </div>
           <img id="zoomIcon" alt="" />
+          <div id="zoomLocal" hidden></div>
         </figure>
       </div>
       <p id="zoomNote" aria-live="polite"></p>
@@ -134,5 +187,6 @@
         <button id="next">Próximo →</button>
       </div>
     </dialog>
+    <input id="localFile" type="file" accept="image/png" hidden />
   </body>
 </html>

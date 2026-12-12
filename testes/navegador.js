@@ -162,6 +162,65 @@ async function verify() {
     }
   }
   check(el('zoom').scrollWidth <= el('zoom').clientWidth, 'diálogo');
+  el('zoom').close();
+  select('source', 'home');
+  for (const k of externalKeys) {
+    for (const [where, letter] of [
+      ['externalModes', 'B'],
+      ['externalScores', 'A'],
+    ]) {
+      tab(where, k, letter).click();
+      check(el('family').value === k && el('level').disabled, 'coleção ' + k);
+      check(all('#preview .png-slot').length === 9, 'atalhos PNG');
+      check(all('#cards .png-slot').length === 9, 'comparação PNG');
+      check(
+        all('.png-slot a').every((a) => a.hostname === 'www.flaticon.com' && !a.hasAttribute('download')),
+        'link externo',
+      );
+      check(
+        tab('externalScores', k, letter).getAttribute('aria-pressed') === 'true',
+        'alternativa na comparação',
+      );
+      check(tab('externalModes', k, letter).getAttribute('aria-pressed') === 'true', 'alternativa na aba');
+    }
+  }
+  for (const [key, k, id] of [
+    ['diario-oficial', 'dr', 'newspaper_1389951'],
+    ['execucao-orcamentaria', 'nh', 'budget_741744'],
+    ['banco-emprego', 'ds', 'job-search_477906'],
+  ]) {
+    check(flaticonLinks[key][k][0] === id, 'exemplo ' + k);
+  }
+  for (const r of data)
+    for (const k of externalKeys) {
+      const pair = flaticonLinks[r.key][k];
+      check(pair.length === 2 && pair.every((t) => !t || /^[a-z0-9-]+_\d+$/.test(t)), r.key + ' ' + k);
+    }
+  const file = slot(filtered[0], 'ds', 'A');
+  const mock = await new Promise((done) => document.createElement('canvas').toBlob(done, 'image/png'));
+  await useLocalPNG(file, mock);
+  check(all('.png-preview').length === 2, 'prévia local nas duas áreas');
+  all('.enlarge')[0].click();
+  check(el('zoomIcon').hidden && el('zoomFamily').value === 'ds', 'ampliação PNG');
+  await el('zoomLocal').querySelector('img').decode();
+  document.querySelector('[data-zoom="B"]').click();
+  check(!el('zoomLocal').querySelector('img'), 'PNGs independentes');
+  document.querySelector('[data-zoom="A"]').click();
+  el('zoomLocal').querySelector('[data-remove]').click();
+  check(!localPNGs.size && all('.png-preview').length === 0, 'remover PNG');
+  el('zoom').close();
+  let rejected = false;
+  try {
+    await useLocalPNG(file, new Blob(['texto']));
+  } catch {
+    rejected = true;
+  }
+  check(rejected, 'rejeitar conteúdo inválido');
+  check(!all('img[src*="flaticon"]').length, 'nenhuma imagem externa');
+  check(document.documentElement.scrollWidth <= innerWidth, 'largura com Flaticon');
+  select('family', 'lu');
+  check(!el('level').disabled && !el('zoom').open && !all('main .png-slot').length, 'voltar aos vetores');
+
   return 'APROVADO';
 }
 verify()

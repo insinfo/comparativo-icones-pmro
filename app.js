@@ -14,7 +14,7 @@ const norm = (s) =>
     .replace(/[-_.]/g, ' ');
 
 // A escolha de cada família vale tanto para o acesso rápido quanto para a lista.
-const choices = Object.fromEntries(keys.map((k) => [k, 'A']));
+const choices = Object.fromEntries([...keys, ...externalKeys].map((k) => [k, 'A']));
 let currentMode = 'bl';
 let filtered = data;
 let index = 0;
@@ -36,7 +36,7 @@ function option(r, k, variant = choices[k]) {
 }
 
 function switcher(k) {
-  const name = meta[k][0];
+  const name = collections[k]?.name || meta[k][0];
   return `<div class="variants" role="group" aria-label="Alternativas de ${name}">
     ${['A', 'B']
       .map(
@@ -103,6 +103,11 @@ function updateScore(k) {
 
 function preview(k) {
   currentMode = k;
+  for (const btn of el('externalModes').querySelectorAll('[data-external]')) {
+    const active = btn.dataset.external === k;
+    btn.setAttribute('aria-pressed', String(active));
+    btn.parentElement.classList.toggle('active', active);
+  }
   for (const b of document.querySelectorAll('#modes [data-mode]')) {
     const active = b.dataset.mode === k;
     b.setAttribute('aria-pressed', String(active));
@@ -111,11 +116,16 @@ function preview(k) {
   el('preview').innerHTML = quick
     .map((id) => {
       const r = data.find((item) => item.key === id);
+      if (collections[k]) return renderExternalChoice(r, k, choices[k], 'quick');
       return `<div class="tile"><img src="${imagePath(r, k)}" alt=""><span>${r.title}</span></div>`;
     })
     .join('');
-  el('previewNote').textContent =
-    k === 'old'
+  el('previewNote').textContent = collections[k]
+    ? collections[k].name +
+      ' · Alternativa ' +
+      choices[k] +
+      ' · Consulte o exemplo no Flaticon e escolha um PNG para ver a prévia nesta aba. Os links “Abrir coleção” indicam que não há exemplo específico.'
+    : k === 'old'
       ? 'Referências do novo portal, incluindo os redesenhos em SVG.'
       : `${meta[k][0]} · Alternativa ${choices[k]} · ${
           k === 'im' ? 'Família principal do site atual da Prefeitura de Rio das Ostras.' : meta[k][1]
@@ -130,6 +140,14 @@ function changeVariant(event) {
   choices[key] = variant;
   for (const node of document.querySelectorAll('[data-key="' + key + '"][data-variant]')) {
     node.setAttribute('aria-pressed', String(node.dataset.variant === variant));
+  }
+  if (collections[key]) return selectExternal(key);
+  if (collections[el('family').value]) {
+    el('family').value = key;
+    preview(key);
+    if (changed) updateScore(key);
+    draw();
+    return;
   }
   preview(key);
   if (changed) {
@@ -149,13 +167,18 @@ function changeVariant(event) {
 
 el('modes').onclick = (event) => {
   const tab = event.target.closest('[data-mode]');
-  if (tab) preview(tab.dataset.mode);
+  if (tab && collections[el('family').value]) {
+    el('family').value = tab.dataset.mode === 'old' ? '' : tab.dataset.mode;
+    preview(tab.dataset.mode);
+    draw();
+  } else if (tab) preview(tab.dataset.mode);
   else changeVariant(event);
 };
 el('scores').onclick = (event) => {
   const highlight = event.target.closest('[data-highlight]');
   if (!highlight) return changeVariant(event);
   const k = highlight.dataset.highlight;
+  if (collections[currentMode]) preview(k);
   el('family').value = el('family').value === k ? '' : k;
   draw();
 };
@@ -174,7 +197,7 @@ function entry(r, k, selected) {
 }
 
 function card(r, i, selected) {
-  return `<article>
+  return `<article data-ref="${r.key}">
     <div class="row">
       <h3>${r.title}</h3><small>${r.key}.svg</small>
       <button class="enlarge" data-index="${i}" aria-label="Ampliar comparação de ${r.title}">Ampliar</button>
@@ -186,6 +209,7 @@ function card(r, i, selected) {
       </div>
       ${keys.map((k) => entry(r, k, selected)).join('')}
     </div>
+    ${collections[selected] ? renderExternalChoice(r, selected, choices[selected], 'line') : ''}
     <details>
       <summary>Notas da comparação</summary>
       <p><strong>Seleção A</strong> · ${r.review}</p>
@@ -201,6 +225,7 @@ function matchesSource(r, source) {
 }
 
 function draw() {
+  renderExternalRows();
   const query = norm(el('search').value.trim()).split(/\s+/);
   const source = el('source').value;
   const grade = el('level').value;
@@ -217,6 +242,7 @@ function draw() {
     const terms = norm(
       [
         r.title,
+        ...(collections[family] ? [externalOption(r, family, choices[family]).name] : []),
         r.ref,
         r.key + '.svg',
         option(r, 'im').code,
@@ -226,9 +252,15 @@ function draw() {
     );
     return query.every((token) => terms.includes(token));
   });
-  const hint = filtered.length
-    ? 'Use Ampliar para ver os detalhes. Os nomes sublinhados baixam o SVG. Icons Mind é uma prévia. Consulte os <a href="#legal">créditos de uso</a>.'
-    : 'Ajuste os filtros ou limpe a busca.';
+  const hint =
+    filtered.length && collections[family]
+      ? collections[family].name +
+        ' · Opção ' +
+        choices[family] +
+        ' · Links externos e PNGs locais. <a href="#flaticon">Ver termos e créditos</a>.'
+      : filtered.length
+        ? 'Use Ampliar para ver os detalhes. Os nomes sublinhados baixam o SVG. Icons Mind é uma prévia. Consulte os <a href="#legal">créditos de uso</a>.'
+        : 'Ajuste os filtros ou limpe a busca.';
   el('status').innerHTML = `<strong>${filtered.length} de ${data.length} serviços</strong> · ${hint}`;
   el('cards').innerHTML = filtered.map((r, i) => card(r, i, family)).join('');
 }
@@ -238,12 +270,21 @@ let zoomChoice;
 function showPair() {
   const r = filtered[index];
   const family = el('zoomFamily').value;
-  const { name, url } = option(r, family, zoomChoice);
+  const external = !!collections[family];
+  const { name, url } = external ? externalOption(r, family, zoomChoice) : option(r, family, zoomChoice);
   el('zoomTitle').textContent = r.title;
   el('reference').textContent = reference(r) + ' · SVG';
   el('zoomOriginal').src = imagePath(r, 'old');
-  el('zoomIcon').src = url;
-  el('zoomNote').textContent = family === 'bl' ? words(name) : name;
+  el('zoomIcon').hidden = external;
+  el('zoomLocal').hidden = !external;
+  el('zoomLocal').innerHTML = external ? renderExternalChoice(r, family, zoomChoice, 'large') : '';
+  if (external) el('zoomIcon').removeAttribute('src');
+  else el('zoomIcon').src = url;
+  el('zoomNote').textContent = external
+    ? collections[family].name + ' · PNG local · A prévia fica nesta aba.'
+    : family === 'bl'
+      ? words(name)
+      : name;
   el('position').textContent = index + 1 + ' de ' + filtered.length;
   el('prev').disabled = el('next').disabled = filtered.length === 1;
   for (const b of document.querySelectorAll('#zoom [data-zoom]')) {
@@ -268,6 +309,9 @@ el('cards').onclick = (event) => {
   el('zoomFamily').onchange();
   el('zoom').showModal();
 };
+el('zoom').onclose = () => {
+  if (!el('zoom').open) el('zoomLocal').replaceChildren();
+};
 el('prev').onclick = () => {
   index = (index + filtered.length - 1) % filtered.length;
   showPair();
@@ -281,5 +325,12 @@ el('size').onchange = () =>
 el('search').oninput = draw;
 for (const id of ['source', 'family', 'level']) el(id).onchange = draw;
 init();
+setUpExternal();
+bindLocalPNG();
+el('family').onchange = () => {
+  const k = el('family').value;
+  if (collections[k] || collections[currentMode]) preview(k || 'old');
+  draw();
+};
 preview(currentMode);
 draw();

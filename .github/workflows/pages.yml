@@ -26,7 +26,7 @@ jobs:
       - name: Separar os arquivos do site
         run: |
           mkdir _site
-          cp index.html estilo.css app.js catalogo.js mapeamento.csv _site/
+          cp index.html estilo.css app.js flaticon.js catalogo.js mapeamento.csv _site/
           cp -R icones licencas _site/
       - uses: actions/upload-pages-artifact@v5
         with:
